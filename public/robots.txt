@@ -1,0 +1,37 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://luna-regulator.com/sitemap.xml
+
+# Crawl-delay
+Crawl-delay: 1
+
+# Specific paths
+Allow: /public/
+Allow: /api/public/
+Allow: /auth/
+Allow: /_next/static/
+
+# Block admin areas from public crawling
+Disallow: /admin/
+Disallow: /centre/
+Disallow: /awarding-body/
+Disallow: /api/admin/
+Disallow: /api/centre/
+Disallow: /api/awarding-body/
+
+# Block private API endpoints
+Disallow: /api/auth/
+Disallow: /api/private/
+
+# Allow important public pages
+Allow: /public/certificate-verification
+Allow: /public/centre-registration
+Allow: /public/complaints-portal
+Allow: /public/ai-support-centre
+Allow: /public/inspection-log
+Allow: /public/whistleblower-portal
+
+# Host
+Host: https://luna-regulator.com

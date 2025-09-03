@@ -1,0 +1,281 @@
+/* ==========================================================================
+   LUNA Regulator - Responsive Styles
+   ========================================================================== */
+
+/* Mobile First Approach */
+
+/* Extra Small Devices (phones, 480px and down) */
+@media (max-width: 480px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .hero-luna h1 {
+        font-size: 3.5rem;
+    }
+    
+    .hero-luna h2 {
+        font-size: 1.25rem;
+    }
+    
+    .hero-luna p.tagline {
+        font-size: 1rem;
+    }
+    
+    .section-bg-lighter,
+    .section-bg-default {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+    
+    .px-6 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .py-16 {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+    
+    .py-20 {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+    
+    .gap-8 {
+        gap: 1rem;
+    }
+    
+    .max-w-4xl,
+    .max-w-5xl,
+    .max-w-6xl {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* Small Devices (landscape phones, 576px and up) */
+@media (min-width: 576px) {
+    .hero-luna h1 {
+        font-size: 4.5rem;
+    }
+    
+    .hero-luna h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Medium Devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+    .hero-luna h1 {
+        font-size: 6rem;
+    }
+    
+    .hero-luna h2 {
+        font-size: 1.75rem;
+    }
+    
+    .hero-luna p.tagline {
+        font-size: 1.125rem;
+    }
+    
+    .px-6 {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+    
+    .md\:px-10 {
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+    }
+    
+    .gap-8 {
+        gap: 2rem;
+    }
+}
+
+/* Large Devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    .hero-luna h1 {
+        font-size: 7rem;
+    }
+    
+    .hero-luna h2 {
+        font-size: 2rem;
+    }
+    
+    .lg\:px-20 {
+        padding-left: 5rem;
+        padding-right: 5rem;
+    }
+}
+
+/* Extra Large Devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+    .hero-luna h1 {
+        font-size: 8rem;
+    }
+    
+    .hero-luna h2 {
+        font-size: 2.25rem;
+    }
+    
+    .hero-luna p.tagline {
+        font-size: 1.25rem;
+    }
+}
+
+/* Ultra Wide Devices (1400px and up) */
+@media (min-width: 1400px) {
+    .hero-luna h1 {
+        font-size: 9rem;
+    }
+    
+    .hero-luna h2 {
+        font-size: 2.5rem;
+    }
+    
+    .max-w-4xl {
+        max-width: 64rem;
+    }
+    
+    .max-w-5xl {
+        max-width: 72rem;
+    }
+    
+    .max-w-6xl {
+        max-width: 80rem;
+    }
+}
+
+/* Grid Responsiveness */
+@media (max-width: 767px) {
+    .grid-cols-1 {
+        grid-template-columns: 1fr;
+    }
+    
+    .service-card-luna,
+    .ai-dept-card,
+    .stat-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Navigation Responsiveness */
+@media (max-width: 767px) {
+    .header-luna {
+        padding: 0.5rem 1rem;
+    }
+    
+    .header-luna h1 {
+        font-size: 1.25rem;
+    }
+    
+    /* Mobile menu styles */
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: var(--mobile-nav-bg-light);
+        z-index: 999;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .mobile-menu.active {
+        transform: translateX(0);
+    }
+    
+    .mobile-menu ul {
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+    
+    .mobile-menu .nav-link {
+        padding: 1rem;
+        font-size: 1.125rem;
+        border-bottom: 1px solid var(--border-color-light);
+    }
+    
+    .mobile-menu .btn-primary-luna {
+        margin-top: 2rem;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Button Responsiveness */
+@media (max-width: 640px) {
+    .btn-primary-luna,
+    .btn-secondary-luna {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+    
+    .flex-col.sm\:flex-row {
+        flex-direction: column;
+    }
+}
+
+/* Card Responsiveness */
+@media (max-width: 640px) {
+    .service-card-luna,
+    .ai-dept-card,
+    .stat-card {
+        padding: 1rem;
+    }
+    
+    .service-card-luna h4,
+    .ai-dept-card h4 {
+        font-size: 1.125rem;
+    }
+}
+
+/* Footer Responsiveness */
+@media (max-width: 767px) {
+    .footer-luna {
+        padding: 1.5rem 1rem;
+    }
+    
+    .footer-luna .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+    
+    .footer-luna .text-left {
+        text-align: center;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .header-luna,
+    .footer-luna,
+    .btn-primary-luna,
+    .btn-secondary-luna {
+        display: none;
+    }
+    
+    .hero-luna,
+    .section-bg-lighter,
+    .section-bg-default {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+    
+    .luna-gradient-text {
+        color: black !important;
+        background: none !important;
+    }
+}

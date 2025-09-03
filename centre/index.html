@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre Portal - LUNA Regulator</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="LUNA Regulator Centre Portal - Manage learners, assessments, and compliance for your educational centre.">
+    <meta name="keywords" content="centre portal, learner management, assessments, compliance, LUNA Regulator">
+    
+    <!-- External CSS Files -->
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/components.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+    
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="antialiased">
+
+    <!-- HEADER SECTION -->
+    <header class="header-luna py-4 px-6 md:px-10 lg:px-20 flex justify-between items-center rounded-b-lg">
+        <div class="flex items-center">
+            <h1 class="text-xl md:text-2xl font-extrabold luna-gradient-text">LUNA Regulator - Centre Portal</h1>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Learner Management</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#learners">Learners</a></li>
+                        <li><a href="#assessments">Assessments</a></li>
+                        <li><a href="#certificates">Certificates</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Compliance</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#compliance">Compliance Status</a></li>
+                        <li><a href="#policies">Policies</a></li>
+                        <li><a href="#inspections">Inspections</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link">Public Access</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="../index.html">Main Site</a></li>
+                        <li><a href="../public/index.html">Public Portal</a></li>
+                        <li><a href="../public/centre-registration.html">Registration</a></li>
+                    </ul>
+                </li>
+                <li><a href="../auth/signin.html" class="btn-primary-luna">Sign Out</a></li>
+            </ul>
+        </nav>
+        <button class="md:hidden text-text-header-dark hover:text-primary focus:outline-none" id="mobile-menu-btn">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+    </header>
+
+    <!-- AI LIVE CHAT WIDGET -->
+    <div id="ai-chat-widget" class="ai-chat-widget">
+        <div class="chat-toggle" onclick="toggleChat()">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            <span class="chat-badge">AI</span>
+        </div>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <h3>LUNA SEN Regulator AI Assistant</h3>
+                <button onclick="toggleChat()" class="chat-close">×</button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="ai-message">
+                    <div class="message-content">
+                        <p>Hello! I'm your LUNA SEN Regulator AI Assistant. How can I help you with regulatory guidance, compliance, or SEN/neurodiverse education support today?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chat-input" placeholder="Ask about regulations, compliance, or SEN support..." onkeypress="handleChatInput(event)">
+                <button onclick="sendMessage()" class="send-btn">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI CALL CENTRE WIDGET -->
+    <div id="ai-call-widget" class="ai-call-widget">
+        <div class="call-toggle" onclick="toggleCall()">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span class="call-badge">CALL</span>
+        </div>
+        <div class="call-window" id="call-window">
+            <div class="call-header">
+                <h3>LUNA SEN Regulator AI Call Centre</h3>
+                <button onclick="toggleCall()" class="call-close">×</button>
+            </div>
+            <div class="call-content">
+                <div class="call-options">
+                    <button onclick="startAICall('regulatory')" class="call-option">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                        Regulatory Guidance
+                    </button>
+                    <button onclick="startAICall('compliance')" class="call-option">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                        Compliance Support
+                    </button>
+                    <button onclick="startAICall('sen')" class="call-option">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                        SEN/Neurodiverse Support
+                    </button>
+                </div>
+                <div class="call-status" id="call-status">
+                    <p>Select a support option to start your AI call</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl mx-auto px-6 md:px-10 lg:px-20 py-16">
+        <!-- Dashboard Overview -->
+        <div id="dashboard" class="mb-16">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl md:text-5xl font-bold text-text-primary-dark mb-6">
+                    Centre Dashboard
+                </h1>
+                <p class="text-lg text-text-secondary-dark max-w-3xl mx-auto">
+                    Manage learners, assessments, and compliance for your educational centre
+                </p>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="service-card-luna text-center">
+                    <div class="text-3xl font-bold text-primary mb-2">247</div>
+                    <div class="text-text-secondary-dark">Active Learners</div>
+                </div>
+                <div class="service-card-luna text-center">
+                    <div class="text-3xl font-bold text-secondary mb-2">95%</div>
+                    <div class="text-text-secondary-dark">Compliance Score</div>
+                </div>
+                <div class="service-card-luna text-center">
+                    <div class="text-3xl font-bold text-primary mb-2">18</div>
+                    <div class="text-text-secondary-dark">Pending Assessments</div>
+                </div>
+                <div class="service-card-luna text-center">
+                    <div class="text-3xl font-bold text-secondary mb-2">156</div>
+                    <div class="text-text-secondary-dark">Completed Qualifications</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <div class="service-card-luna">
+                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Learner Management</h3>
+                    <ul class="space-y-2 text-text-secondary-dark">
+                        <li>• Register new learners</li>
+                        <li>• Track learner progress</li>
+                        <li>• Submit LLRs</li>
+                        <li>• Manage learner records</li>
+                    </ul>
+                </div>
+                <div class="service-card-luna">
+                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Assessment & Verification</h3>
+                    <ul class="space-y-2 text-text-secondary-dark">
+                        <li>• Schedule assessments</li>
+                        <li>• Submit evidence</li>
+                        <li>• Internal verification</li>
+                        <li>• Assessment tracking</li>
+                    </ul>
+                </div>
+                <div class="service-card-luna">
+                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Compliance & Policies</h3>
+                    <ul class="space-y-2 text-text-secondary-dark">
+                        <li>• Policy management</li>
+                        <li>• Staff evidence (DBS)</li>
+                        <li>• Safeguarding compliance</li>
+                        <li>• Regulatory reporting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learner Management -->
+        <div id="learners" class="mb-16">
+            <h2 class="text-3xl font-bold text-text-primary-dark text-center mb-8">Learner Management</h2>
+            <div class="service-card-luna mb-8">
+                <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Register New Learner</h3>
+                <form class="space-y-4">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary-dark mb-2">First Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-input-border-light rounded-lg focus:ring-2 focus:ring-input-focus-border focus:border-input-focus-border bg-input-bg-light" placeholder="Enter first name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary-dark mb-2">Last Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-input-border-light rounded-lg focus:ring-2 focus:ring-input-focus-border focus:border-input-focus-border bg-input-bg-light" placeholder="Enter last name">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary-dark mb-2">Date of Birth</label>
+                            <input type="date" class="w-full px-4 py-3 border border-input-border-light rounded-lg focus:ring-2 focus:ring-input-focus-border focus:border-input-focus-border bg-input-bg-light">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary-dark mb-2">Qualification</label>
+                            <select class="w-full px-4 py-3 border border-input-border-light rounded-lg focus:ring-2 focus:ring-input-focus-border focus:border-input-focus-border bg-input-bg-light">
+                                <option>Select qualification</option>
+                                <option>Functional Skills English Level 2</option>
+                                <option>Personal Development Skills Level 2</option>
+                                <option>Digital Skills Level 2</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary-luna">Register Learner</button>
+                </form>
+            </div>
+
+            <div class="service-card-luna">
+                <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Active Learners</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-border-color-light">
+                                <th class="text-left py-3 px-4 font-semibold text-text-primary-dark">Name</th>
+                                <th class="text-left py-3 px-4 font-semibold text-text-primary-dark">Qualification</th>
+                                <th class="text-left py-3 px-4 font-semibold text-text-primary-dark">Progress</th>
+                                <th class="text-left py-3 px-4 font-semibold text-text-primary-dark">Status</th>
+                                <th class="text-left py-3 px-4 font-semibold text-text-primary-dark">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-border-color-light">
+                                <td class="py-3 px-4">Sarah Johnson</td>
+                                <td class="py-3 px-4">Functional Skills English L2</td>
+                                <td class="py-3 px-4">75%</td>
+                                <td class="py-3 px-4"><span class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">In Progress</span></td>
+                                <td class="py-3 px-4">
+                                    <button class="btn-secondary-luna text-sm py-1 px-3">View</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-border-color-light">
+                                <td class="py-3 px-4">Michael Chen</td>
+                                <td class="py-3 px-4">Personal Development L1</td>
+                                <td class="py-3 px-4">90%</td>
+                                <td class="py-3 px-4"><span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-sm">Ready for Assessment</span></td>
+                                <td class="py-3 px-4">
+                                    <button class="btn-secondary-luna text-sm py-1 px-3">Assess</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assessment Management -->
+        <div id="assessments" class="mb-16">
+            <h2 class="text-3xl font-bold text-text-primary-dark text-center mb-8">Assessment & Verification</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="service-card-luna">
+                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Schedule Assessment</h3>
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary-dark mb-2">Learner</label>
+                            <select class="w-full px-4 py-3 border border-input-border-light rounded-lg focus:ring-2 focus:ring-input-focus-border focus:border-input-focus-border bg-input-bg-light">
+                                <option>Select learner</option>
+                                <option>Sarah Johnson</option>
+                                <option>Michael Chen</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary-dark mb-2">Assessment Type</label>
+                            <select class="w-full px-4 py-3 border border-input-border-light rounded-lg focus:ring-2 focus:ring-input-focus-border focus:border-input-focus-border bg-input-bg-light">
+                                <option>Portfolio Review</option>
+                                <option>Practical Assessment</option>
+                                <option>Written Assignment</option>
+                                <option>Oral Questioning</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary-dark mb-2">Assessment Date</label>
+                            <input type="date" class="w-full px-4 py-3 border border-input-border-light rounded-lg focus:ring-2 focus:ring-input-focus-border focus:border-input-focus-border bg-input-bg-light">
+                        </div>
+                        <button type="submit" class="btn-primary-luna w-full">Schedule Assessment</button>
+                    </form>
+                </div>
+                <div class="service-card-luna">
+                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Pending Assessments</h3>
+                    <ul class="space-y-3 text-text-secondary-dark">
+                        <li class="flex justify-between items-center p-3 bg-yellow-50 rounded-lg">
+                            <span>Sarah Johnson - Portfolio Review</span>
+                            <span class="text-yellow-600">Scheduled: Jan 25</span>
+                        </li>
+                        <li class="flex justify-between items-center p-3 bg-yellow-50 rounded-lg">
+                            <span>Michael Chen - Practical Assessment</span>
+                            <span class="text-yellow-600">Scheduled: Jan 28</span>
+                        </li>
+                        <li class="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                            <span>Emma Wilson - Written Assignment</span>
+                            <span class="text-blue-600">In Progress</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compliance Management -->
+        <div id="compliance" class="mb-16">
+            <h2 class="text-3xl font-bold text-text-primary-dark text-center mb-8">Compliance & Monitoring</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="service-card-luna">
+                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Compliance Status</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                            <span>Staff DBS Checks</span>
+                            <span class="text-green-600">✓ Complete</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                            <span>Safeguarding Policy</span>
+                            <span class="text-green-600">✓ Current</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-yellow-50 rounded-lg">
+                            <span>Risk Assessment</span>
+                            <span class="text-yellow-600">⚠ Due: Feb 15</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                            <span>Data Protection</span>
+                            <span class="text-green-600">✓ Compliant</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card-luna">
+                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Regulatory Notices</h3>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <div class="font-semibold text-text-primary-dark">EQA Visit Scheduled</div>
+                            <div class="text-sm text-text-secondary-dark">External Quality Assurance visit scheduled for February 20, 2024</div>
+                        </div>
+                        <div class="p-3 bg-green-50 rounded-lg">
+                            <div class="font-semibold text-text-primary-dark">Compliance Review</div>
+                            <div class="text-sm text-text-secondary-dark">Annual compliance review completed successfully</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Policy Management -->
+        <div id="policies" class="mb-16">
+            <h2 class="text-3xl font-bold text-text-primary-dark text-center mb-8">Policy & Documentation</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="service-card-luna">
+                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Upload Policy Documents</h3>
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary-dark mb-2">Document Type</label>
+                            <select class="w-full px-4 py-3 border border-input-border-light rounded-lg focus:ring-2 focus:ring-input-focus-border focus:border-input-focus-border bg-input-bg-light">
+                                <option>Safeguarding Policy</option>
+                                <option>Health & Safety Policy</option>
+                                <option>Data Protection Policy</option>
+                                <option>Assessment Policy</option>
+                                <option>Staff Handbook</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary-dark mb-2">Document File</label>
+                            <input type="file" class="w-full px-4 py-3 border border-input-border-light rounded-lg focus:ring-2 focus:ring-input-focus-border focus:border-input-focus-border bg-input-bg-light">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary-dark mb-2">Review Date</label>
+                            <input type="date" class="w-full px-4 py-3 border border-input-border-light rounded-lg focus:ring-2 focus:ring-input-focus-border focus:border-input-focus-border bg-input-bg-light">
+                        </div>
+                        <button type="submit" class="btn-primary-luna w-full">Upload Document</button>
+                    </form>
+                </div>
+                <div class="service-card-luna">
+                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Current Policies</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                            <span>Safeguarding Policy</span>
+                            <span class="text-green-600">Current</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                            <span>Health & Safety Policy</span>
+                            <span class="text-green-600">Current</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-yellow-50 rounded-lg">
+                            <span>Assessment Policy</span>
+                            <span class="text-yellow-600">Review Due: Mar 1</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                            <span>Data Protection Policy</span>
+                            <span class="text-green-600">Current</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- GRADIENT DIVIDER -->
+    <hr class="section-divider">
+
+    <!-- FOOTER SECTION -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section footer-brand-about">
+                <a href="../index.html" class="footer-logo">
+                    <div class="logo-text">
+                        <div class="luna-gradient-text">LUNA</div>
+                        <div class="luna-gradient-text">SEN Regulator</div>
+                    </div>
+                </a>
+                <p class="footer-tagline">Professional regulatory solutions for SEN/Neurodiverse education.</p>
+                <div class="related-sites-text">
+                    <p>Powered by</p>
+                    <p class="luna-gradient-text">LUNA</p>
+                </div>
+            </div>
+            <div class="footer-section footer-primary-links-section">
+                <div class="footer-column footer-links">
+                    <h4>Regulatory Services</h4>
+                    <ul>
+                        <li><a href="../public/certificate-verification.html">Certificate Verification</a></li>
+                        <li><a href="../public/centre-approval.html">Centre Approval</a></li>
+                        <li><a href="../public/qualification-framework.html">Qualification Framework</a></li>
+                        <li><a href="../public/centre-registration.html">Centre Registration</a></li>
+                        <li><a href="../public/inspection-log.html">Inspection Log</a></li>
+                        <li><a href="../public/ai-support-centre.html">AI Support Centre</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column footer-links">
+                    <h4>Platform Access</h4>
+                    <ul>
+                        <li><a href="../auth/signin.html">Sign In</a></li>
+                        <li><a href="../admin/index.html">Admin Portal</a></li>
+                        <li><a href="../centre/index.html" class="current-page">Centre Portal</a></li>
+                        <li><a href="../awarding-body/index.html">Awarding Body Portal</a></li>
+                        <li><a href="../public/complaints-portal.html">Complaints Portal</a></li>
+                        <li><a href="../public/whistleblower-portal.html">Whistleblower Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column footer-links">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#regulatory-info">Regulatory Information</a></li>
+                        <li><a href="#services">Public Services</a></li>
+                        <li><a href="#framework">Regulatory Framework</a></li>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><span class="footer-text">UK-Based Operations</span></li>
+                        <li><span class="footer-text">SEN/Neurodiverse Focus</span></li>
+                    </ul>
+                </div>
+                <div class="footer-column footer-links">
+                    <h4>Legal & Policies</h4>
+                    <ul>
+                        <li><a href="../public/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="../public/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../public/accessibility-statement.html">Accessibility Statement</a></li>
+                        <li><a href="../public/cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="../public/data-subject-rights.html">Data Subject Rights</a></li>
+                        <li><a href="../public/data-breach-procedures.html">Data Breach Procedures</a></li>
+                        <li><a href="../public/data-protection-officer.html">Data Protection Officer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-section footer-engagement-section">
+                <div class="footer-connect-with-us">
+                    <h4>Connect With Us</h4>
+                    <div class="social-icon-list">
+                        <div class="social-icon-row first-row">
+                            <a href="#" class="social-icon-item luna-fb-icon" aria-label="LUNA SEN Regulator Facebook" onclick="return false;">
+                                <svg viewBox="0 0 24 24" class="luna-facebook-icon">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-icon-item luna-ig-icon" aria-label="LUNA SEN Regulator Instagram" onclick="return false;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="luna-instagram-icon">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="social-icon-row second-row">
+                            <a href="#" class="social-icon-item luna-linkedin-icon" aria-label="LUNA SEN Regulator LinkedIn" onclick="return false;">
+                                <svg viewBox="0 0 24 24" class="luna-linkedin-icon-svg">
+                                    <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-icon-item luna-twitter-icon" aria-label="LUNA SEN Regulator Twitter" onclick="return false;">
+                                <svg viewBox="0 0 24 24" class="luna-twitter-icon-svg">
+                                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-icon-item luna-blog-icon" aria-label="LUNA SEN Regulator Blog" onclick="return false;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1 .9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-get-in-touch">
+                    <h4>Get In Touch</h4>
+                    <div class="contact-icon-list">
+                        <div class="contact-group">
+                            <a href="#" class="contact-icon-item luna-ai-call-center" data-action="ai-call-center" aria-label="AI Call Center" onclick="return false;">
+                                <span class="contact-icon-circle">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                    </svg>
+                                </span>
+                                <span class="contact-icon-label">AI Call Center</span>
+                            </a>
+                        </div>
+                        <div class="contact-group">
+                            <a href="#" class="contact-icon-item luna-support-email-icon" aria-label="Email Support" onclick="return false;">
+                                <span class="contact-icon-circle">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1 .9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 2l-8 5-8-5h16z" />
+                                    </svg>
+                                </span>
+                                <span class="contact-icon-label">Email Support</span>
+                            </a>
+                        </div>
+                        <div class="contact-group">
+                            <a href="#" class="contact-icon-item luna-ai-live-chat" data-action="ai-live-chat" aria-label="AI Live Chat" onclick="return false;">
+                                <span class="contact-icon-circle">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1 .9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+                                    </svg>
+                                </span>
+                                <span class="contact-icon-label">AI Live Chat</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom-section footer-section">
+                <p class="footer-copyright">Copyright © 2024 <span class="copyright-text-gradient">LUNA SEN Regulator</span> - Learning Unlocks Neurodiverse Achievement. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- External JavaScript Files -->
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/navigation.js"></script>
+    <script src="../scripts/animations.js"></script>
+</body>
+</html>
