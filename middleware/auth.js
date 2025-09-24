@@ -43,6 +43,9 @@ const requireRole = (roles) => {
   };
 };
 
+// Alias for requireRole (for backward compatibility)
+const authorize = requireRole;
+
 // Check user permissions
 const requirePermission = (permission) => {
   return (req, res, next) => {
@@ -107,6 +110,7 @@ const requireOrganizationAccess = (organizationIdField = 'organizationId') => {
 module.exports = {
   authenticateToken,
   requireRole,
+  authorize,
   requirePermission,
   requireOwnershipOrAdmin,
   requireOrganizationAccess

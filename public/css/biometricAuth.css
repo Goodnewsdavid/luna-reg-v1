@@ -1,0 +1,429 @@
+/* ==========================================================================
+   LUNA Regulator - Modern Biometric Authentication Styles
+   ========================================================================== */
+
+/* Biometric Login Section */
+.biometric-login-section {
+    margin: 20px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #ff69b4, #7ad7f0);
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(255, 105, 180, 0.2);
+}
+
+.biometric-login-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.biometric-login-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.biometric-login-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 10px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.biometric-login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 1);
+}
+
+.biometric-login-btn:active {
+    transform: translateY(0);
+}
+
+.biometric-login-btn.loading {
+    background: linear-gradient(45deg, #ff69b4, #7ad7f0);
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+
+.biometric-login-btn.success {
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    color: white;
+    animation: successPulse 0.6s ease-out;
+}
+
+.biometric-login-btn.error {
+    background: linear-gradient(45deg, #f44336, #d32f2f);
+    color: white;
+    animation: errorShake 0.6s ease-out;
+}
+
+.biometric-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.biometric-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: inherit;
+    text-transform: capitalize;
+}
+
+.biometric-login-note {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+}
+
+/* Biometric Modal */
+.biometric-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    backdrop-filter: blur(5px);
+}
+
+.biometric-modal-content {
+    background: white;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+.biometric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 1px solid #e0e0e0;
+    background: linear-gradient(135deg, #ff69b4, #7ad7f0);
+    color: white;
+    border-radius: 20px 20px 0 0;
+}
+
+.biometric-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.biometric-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.biometric-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.biometric-body {
+    padding: 25px;
+}
+
+.biometric-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.biometric-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    position: relative;
+    overflow: hidden;
+}
+
+.biometric-option:hover {
+    border-color: #ff69b4;
+    background: #fff5f9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.15);
+}
+
+.biometric-option.selected {
+    border-color: #7ad7f0;
+    background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+    box-shadow: 0 8px 25px rgba(122, 215, 240, 0.2);
+}
+
+.biometric-option .biometric-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.biometric-option .biometric-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+    text-transform: capitalize;
+}
+
+.biometric-option .biometric-status {
+    font-size: 12px;
+    color: #666;
+    padding: 4px 8px;
+    background: #e8f5e8;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.biometric-option.selected .biometric-status {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.biometric-status-message {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.biometric-status-message p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.biometric-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 25px;
+    border-top: 1px solid #e0e0e0;
+    background: #f8f9fa;
+    border-radius: 0 0 20px 20px;
+}
+
+.biometric-cancel,
+.biometric-register {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.biometric-cancel {
+    background: #f5f5f5;
+    color: #666;
+    border: 1px solid #ddd;
+}
+
+.biometric-cancel:hover {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.biometric-register {
+    background: linear-gradient(135deg, #ff69b4, #7ad7f0);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+.biometric-register:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+}
+
+.biometric-register:active {
+    transform: translateY(0);
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes successPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .biometric-login-buttons {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .biometric-login-btn {
+        padding: 12px 8px;
+    }
+    
+    .biometric-icon {
+        font-size: 20px;
+    }
+    
+    .biometric-text {
+        font-size: 11px;
+    }
+    
+    .biometric-modal-content {
+        width: 95%;
+        margin: 20px;
+    }
+    
+    .biometric-options {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .biometric-option {
+        padding: 15px 10px;
+    }
+    
+    .biometric-option .biometric-icon {
+        font-size: 24px;
+    }
+    
+    .biometric-option .biometric-label {
+        font-size: 12px;
+    }
+    
+    .biometric-option .biometric-status {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .biometric-login-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .biometric-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .biometric-footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .biometric-cancel,
+    .biometric-register {
+        width: 100%;
+    }
+}
+
+/* Accessibility */
+.biometric-login-btn:focus,
+.biometric-option:focus,
+.biometric-cancel:focus,
+.biometric-register:focus {
+    outline: 2px solid #7ad7f0;
+    outline-offset: 2px;
+}
+
+.biometric-login-btn:focus-visible,
+.biometric-option:focus-visible,
+.biometric-cancel:focus-visible,
+.biometric-register:focus-visible {
+    outline: 2px solid #7ad7f0;
+    outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .biometric-login-btn {
+        border: 2px solid #000;
+    }
+    
+    .biometric-option {
+        border: 2px solid #000;
+    }
+    
+    .biometric-modal-content {
+        border: 2px solid #000;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .biometric-login-btn,
+    .biometric-option,
+    .biometric-cancel,
+    .biometric-register {
+        transition: none;
+    }
+    
+    .biometric-login-btn.loading {
+        animation: none;
+    }
+    
+    .biometric-login-btn.success {
+        animation: none;
+    }
+    
+    .biometric-login-btn.error {
+        animation: none;
+    }
+    
+    .biometric-modal-content {
+        animation: none;
+    }
+}

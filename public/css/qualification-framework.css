@@ -1,0 +1,545 @@
+/* Qualification Framework Page Styles */
+.qualification-container {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+/* Downloads Section */
+.downloads-section {
+    margin-top: 4rem;
+    text-align: center;
+}
+
+.downloads-section .section-title {
+    margin-bottom: 1rem;
+}
+
+.downloads-section .section-description {
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.qualification-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.qualification-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff69b4, #7ad7f0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.qualification-subtitle {
+    font-size: 1.25rem;
+    color: #64748b;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Enhanced Card Styling */
+.qualification-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 24px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.08),
+        0 8px 16px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    padding: 3rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.qualification-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(135deg, #ff69b4 0%, #7ad7f0 50%, #ff69b4 100%);
+    background-size: 200% 100%;
+    animation: gradientShift 3s ease-in-out infinite;
+}
+
+.qualification-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.05) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.qualification-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 
+        0 32px 64px rgba(0, 0, 0, 0.12),
+        0 16px 32px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 105, 180, 0.2);
+}
+
+.qualification-card:hover::after {
+    opacity: 1;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.qualification-card h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    position: relative;
+    letter-spacing: -0.02em;
+}
+
+.qualification-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    letter-spacing: -0.01em;
+}
+
+.qualification-card h3::before {
+    content: '';
+    width: 6px;
+    height: 24px;
+    background: linear-gradient(135deg, #ff69b4, #7ad7f0);
+    border-radius: 3px;
+    box-shadow: 0 2px 8px rgba(255, 105, 180, 0.3);
+}
+
+.qualification-card p {
+    color: #64748b;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 0;
+    font-weight: 400;
+}
+
+/* Service Cards Grid */
+.qualification-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.qualification-service-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 
+        0 16px 32px rgba(0, 0, 0, 0.08),
+        0 8px 16px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.qualification-service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #ff69b4 0%, #7ad7f0 50%, #ff69b4 100%);
+    background-size: 200% 100%;
+    animation: gradientShift 3s ease-in-out infinite;
+}
+
+.qualification-service-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(255, 105, 180, 0.03), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    animation: rotate 10s linear infinite;
+}
+
+.qualification-service-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 
+        0 24px 48px rgba(0, 0, 0, 0.12),
+        0 12px 24px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 105, 180, 0.2);
+}
+
+.qualification-service-card:hover::after {
+    opacity: 1;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.qualification-service-card .service-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 2rem;
+    background: linear-gradient(135deg, #ff69b4 0%, #7ad7f0 100%);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+    box-shadow: 
+        0 8px 16px rgba(255, 105, 180, 0.3),
+        0 4px 8px rgba(122, 215, 240, 0.2);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.qualification-service-card .service-icon::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transform: rotate(45deg);
+    transition: all 0.6s ease;
+}
+
+.qualification-service-card:hover .service-icon {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 
+        0 12px 24px rgba(255, 105, 180, 0.4),
+        0 6px 12px rgba(122, 215, 240, 0.3);
+}
+
+.qualification-service-card:hover .service-icon::before {
+    transform: rotate(45deg) translate(100%, 100%);
+}
+
+.qualification-service-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1.2rem;
+    display: block;
+    letter-spacing: -0.01em;
+}
+
+.qualification-service-card h3::before {
+    display: none;
+}
+
+.qualification-service-card p {
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* List Styling */
+.qualification-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.qualification-list li {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(241, 245, 249, 0.6);
+    color: #64748b;
+    position: relative;
+    padding-left: 2.5rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.qualification-list li:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.qualification-list li::before {
+    content: '✨';
+    position: absolute;
+    left: 0;
+    top: 1rem;
+    color: #ff69b4;
+    font-size: 1.2rem;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(255, 105, 180, 0.1), rgba(122, 215, 240, 0.1));
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(255, 105, 180, 0.2);
+}
+
+.qualification-list li:hover {
+    color: #1e293b;
+    background: linear-gradient(135deg, rgba(255, 105, 180, 0.03), rgba(122, 215, 240, 0.03));
+    transform: translateX(8px);
+    padding-left: 3rem;
+}
+
+.qualification-list li:hover::before {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+}
+
+/* Two Column Layout */
+.qualification-two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2rem;
+}
+
+.qualification-three-column {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Download Cards */
+.download-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.download-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 
+        0 16px 32px rgba(0, 0, 0, 0.08),
+        0 8px 16px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.download-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #ff69b4 0%, #7ad7f0 50%, #ff69b4 100%);
+    background-size: 200% 100%;
+    animation: gradientShift 3s ease-in-out infinite;
+}
+
+.download-card::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.1) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: all 0.4s ease;
+    border-radius: 50%;
+}
+
+.download-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 
+        0 24px 48px rgba(0, 0, 0, 0.12),
+        0 12px 24px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    color: inherit;
+    border-color: rgba(255, 105, 180, 0.2);
+}
+
+.download-card:hover::after {
+    width: 200px;
+    height: 200px;
+}
+
+.download-card .download-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 2rem;
+    background: linear-gradient(135deg, #ff69b4 0%, #7ad7f0 100%);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.8rem;
+    box-shadow: 
+        0 8px 16px rgba(255, 105, 180, 0.3),
+        0 4px 8px rgba(122, 215, 240, 0.2);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.download-card .download-icon::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: rotate(45deg);
+    transition: all 0.6s ease;
+}
+
+.download-card:hover .download-icon {
+    transform: scale(1.15) rotate(-5deg);
+    box-shadow: 
+        0 12px 24px rgba(255, 105, 180, 0.4),
+        0 6px 12px rgba(122, 215, 240, 0.3);
+}
+
+.download-card:hover .download-icon::before {
+    transform: rotate(45deg) translate(100%, 100%);
+}
+
+.download-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1.2rem;
+    display: block;
+    letter-spacing: -0.01em;
+}
+
+.download-card h3::before {
+    display: none;
+}
+
+.download-card p {
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .qualification-container {
+        padding: 1rem 0;
+    }
+    
+    .qualification-title {
+        font-size: 2.5rem;
+    }
+    
+    .qualification-card {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .qualification-two-column {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .qualification-three-column {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .qualification-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .download-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Staggered Animation for Cards */
+.qualification-card:nth-child(1) { animation: slideInUp 0.6s ease-out 0.1s both; }
+.qualification-card:nth-child(2) { animation: slideInUp 0.6s ease-out 0.2s both; }
+.qualification-card:nth-child(3) { animation: slideInUp 0.6s ease-out 0.3s both; }
+.qualification-card:nth-child(4) { animation: slideInUp 0.6s ease-out 0.4s both; }
+
+.qualification-service-card:nth-child(1) { animation: slideInUp 0.6s ease-out 0.1s both; }
+.qualification-service-card:nth-child(2) { animation: slideInUp 0.6s ease-out 0.2s both; }
+.qualification-service-card:nth-child(3) { animation: slideInUp 0.6s ease-out 0.3s both; }

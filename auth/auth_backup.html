@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication - LUNA Regulator</title>
+    <meta name="description" content="Sign in or create your LUNA Regulator account. Access your dashboard, manage your centre, and view regulatory information.">
+    <meta name="keywords" content="sign in, sign up, login, register, LUNA Regulator, dashboard, centre management">
+    
+    <!-- External CSS Files -->
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/components.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+    <link rel="stylesheet" href="../styles/David.css">
+    
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+    
+    <!-- Authentication Styles -->
+    <style>
+        /* Professional LUNA Form Styling */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 2rem 0;
+        }
+        
+        .auth-wrapper {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.1),
+                0 8px 16px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(135deg, #ff69b4 0%, #7ad7f0 50%, #ff69b4 100%);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Tab Navigation */
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border-radius: 16px;
+            padding: 6px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 14px 24px;
+            text-align: center;
+            text-decoration: none;
+            color: #64748b;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+        
+        .auth-tab.active {
+            background: linear-gradient(135deg, #ff69b4, #7ad7f0);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        .auth-tab:hover:not(.active) {
+            color: #1e293b;
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-1px);
+        }
+        
+        /* Form Container */
+        .form-container {
+            position: relative;
+            overflow: hidden;
+            height: auto;
+            min-height: 600px;
+            transition: height 0.3s ease;
+        }
+        
+        .form-section {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateX(100%);
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .form-section.active {
+            opacity: 1;
+            transform: translateX(0);
+            position: relative;
+            pointer-events: auto;
+        }
+        
+        .form-section.slide-out-left {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+        
+        .form-section.slide-out-right {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        
+        .form-section.slide-in-left {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+        
+        .form-section.slide-in-right {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        
+        .form-section.transitioning {
+            pointer-events: none;
+        }
+        
+        /* Smooth tab transition */
+        .auth-tab {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Enhanced sliding animation */
+        @keyframes slideInFromRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideInFromLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOutToRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes slideOutToLeft {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+        }
+        
+        /* Form Title */
+        .form-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .form-title h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+            line-height: 1.2;
+        }
+        
+        /* Social Login Section */
+        .social-login-section {
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .social-divider {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .social-divider::before,
+        .social-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+        }
+        
+        .social-divider::before {
+            left: 0;
+        }
+        
+        .social-divider::after {
+            right: 0;
+        }
+        
+        .social-buttons {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 24px;
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            color: #1e293b;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            min-height: 56px;
+        }
+        
+        .social-btn:hover {
+            background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Modern Form Card */
+        .modern-form-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .modern-form {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .form-field label {
+            color: #1e293b;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .form-field input {
+            padding: 16px 20px;
+            background: linear-gradient(145deg, #fafbfc 0%, #ffffff 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            color: #1e293b;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .form-field input:focus {
+            outline: none;
+            border-color: #7ad7f0;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(122, 215, 240, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .form-field input:hover {
+            border-color: #cbd5e1;
+            background: #ffffff;
+        }
+        
+        .form-field input::placeholder {
+            color: #94a3b8;
+        }
+        
+        /* Password Input Wrapper */
+        .password-input-wrapper {
+            position: relative;
+        }
+        
+        .password-input-wrapper input {
+            padding-right: 60px;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+        }
+        
+        .password-toggle:hover {
+            color: #7ad7f0;
+            background: rgba(122, 215, 240, 0.1);
+        }
+        
+        /* Checkbox Field */
+        .checkbox-field {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            gap: 16px;
+        }
+        
+        .checkbox-field input[type="checkbox"] {
+            margin: 0;
+            width: 20px;
+            height: 20px;
+            accent-color: #7ad7f0;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .checkbox-field label {
+            color: #1e293b;
+            font-size: 0.95rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .forgot-password-link {
+            color: #ff69b4;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .forgot-password-link:hover {
+            color: #e91e63;
+            text-decoration: underline;
+        }
+        
+        .checkbox-field a {
+            color: #ff69b4;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .checkbox-field a:hover {
+            color: #e91e63;
+            text-decoration: underline;
+        }
+        
+        /* Submit Button */
+        .modern-submit-btn {
+            background: linear-gradient(135deg, #ff69b4, #7ad7f0);
+            color: #fff;
+            border: none;
+            padding: 18px 32px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+        }
+        
+        .modern-submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .modern-submit-btn:hover::before {
+            left: 100%;
+        }
+        
+        .modern-submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 105, 180, 0.4);
+        }
+        
+        .modern-submit-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Form Footer */
+        .form-footer {
+            text-align: center;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .form-footer p {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin: 0;
+            font-weight: 500;
+        }
+        
+        .form-footer a {
+            color: #ff69b4;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .form-footer a:hover {
+            color: #e91e63;
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .auth-wrapper {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            
+            .social-buttons {
+                flex-direction: column;
+            }
+            
+            .form-title h2 {
+                font-size: 1.75rem;
+            }
+            
+            .checkbox-field {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-wrapper">
+            <!-- Tab Navigation -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchTab('signin')">Sign In</button>
+                <button class="auth-tab" onclick="switchTab('signup')">Sign Up</button>
+            </div>
+            
+            <!-- Form Container -->
+            <div class="form-container">
+                <!-- Sign In Section -->
+                <div id="signin-section" class="form-section active">
+                    <div class="form-title">
+                        <h2>Welcome Back to <span class="luna-gradient-text">LUNA</span></h2>
+                    </div>
+                    
+                    <!-- Social Login Options -->
+                    <div class="social-login-section">
+                        <p class="social-divider">Or sign in with:</p>
+                        <div class="social-buttons">
+                            <button type="button" class="social-btn google-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24">
+                                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                                </svg>
+                                Google
+                            </button>
+                            <button type="button" class="social-btn facebook-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                                Facebook
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Form -->
+                    <div class="modern-form-card">
+                        <form class="modern-form">
+                            <div class="form-field">
+                                <label for="email">Email Address</label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email"
+                                    placeholder="your.email@example.com"
+                                    required
+                                >
+                            </div>
+                            
+                            <div class="form-field">
+                                <label for="password">Password</label>
+                                <div class="password-input-wrapper">
+                                    <input 
+                                        type="password" 
+                                        id="password" 
+                                        name="password"
+                                        placeholder="Enter your password..."
+                                        required
+                                    >
+                                    <button type="button" class="password-toggle" onclick="togglePassword()">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="checkbox-field">
+                                <input 
+                                    id="remember-me" 
+                                    name="remember-me" 
+                                    type="checkbox"
+                                >
+                                <label for="remember-me">
+                                    Remember me
+                                </label>
+                                <a href="#" class="forgot-password-link">Forgot password?</a>
+                            </div>
+
+                            <button type="submit" class="modern-submit-btn">
+                                Sign In
+                            </button>
+                        </form>
+
+                        <div class="form-footer">
+                            <p>Don't have an account? <a href="#" onclick="switchTab('signup')">Sign Up</a></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sign Up Section -->
+                <div id="signup-section" class="form-section slide-in-right">
+                    <div class="form-title">
+                        <h2>Create Your <span class="luna-gradient-text">LUNA</span> Account</h2>
+                    </div>
+                    
+                    <!-- Social Login Options -->
+                    <div class="social-login-section">
+                        <p class="social-divider">Or sign up with:</p>
+                        <div class="social-buttons">
+                            <button type="button" class="social-btn google-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24">
+                                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                                </svg>
+                                Google
+                            </button>
+                            <button type="button" class="social-btn facebook-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                                Facebook
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Form -->
+                    <div class="modern-form-card">
+                        <form class="modern-form">
+                            <div class="form-field">
+                                <label for="centre-name">Centre Name</label>
+                                <input 
+                                    type="text" 
+                                    id="centre-name" 
+                                    name="centre-name"
+                                    placeholder="Enter your centre name..."
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-field">
+                                <label for="signup-email">Email Address</label>
+                                <input 
+                                    type="email" 
+                                    id="signup-email" 
+                                    name="email"
+                                    placeholder="your.email@example.com"
+                                    required
+                                >
+                            </div>
+                            
+                            <div class="form-field">
+                                <label for="signup-password">Password</label>
+                                <div class="password-input-wrapper">
+                                    <input 
+                                        type="password" 
+                                        id="signup-password" 
+                                        name="password"
+                                        placeholder="Create a secure password..."
+                                        required
+                                    >
+                                    <button type="button" class="password-toggle" onclick="toggleSignupPassword()">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="confirm-password">Confirm Password</label>
+                                <div class="password-input-wrapper">
+                                    <input 
+                                        type="password" 
+                                        id="confirm-password" 
+                                        name="confirm-password"
+                                        placeholder="Confirm your password..."
+                                        required
+                                    >
+                                    <button type="button" class="password-toggle" onclick="toggleConfirmPassword()">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="checkbox-field">
+                                <input 
+                                    id="terms-agreement" 
+                                    name="terms-agreement" 
+                                    type="checkbox" 
+                                    required
+                                >
+                                <label for="terms-agreement">
+                                    I agree to the <a href="../public/terms-of-service.html">Terms of Service</a> and <a href="../public/privacy-policy.html">Privacy Policy</a>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="modern-submit-btn">
+                                Sign Up
+                            </button>
+                        </form>
+
+                        <div class="form-footer">
+                            <p>Already have an account? <a href="#" onclick="switchTab('signin')">Sign In</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function switchTab(tab) {
+            const signinSection = document.getElementById('signin-section');
+            const signupSection = document.getElementById('signup-section');
+            const tabs = document.querySelectorAll('.auth-tab');
+            
+            // Prevent multiple rapid clicks
+            if (signinSection.classList.contains('transitioning') || signupSection.classList.contains('transitioning')) {
+                return;
+            }
+            
+            // Update tab states
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (tab === 'signin') {
+                // Switch to Sign In
+                if (signupSection.classList.contains('active')) {
+                    signupSection.classList.add('transitioning');
+                    signupSection.classList.remove('active');
+                    signupSection.classList.add('slide-out-right');
+                    
+                    setTimeout(() => {
+                        signinSection.classList.remove('slide-in-left');
+                        signinSection.classList.add('active');
+                        signupSection.classList.remove('transitioning', 'slide-out-right');
+                    }, 300);
+                }
+            } else {
+                // Switch to Sign Up
+                if (signinSection.classList.contains('active')) {
+                    signinSection.classList.add('transitioning');
+                    signinSection.classList.remove('active');
+                    signinSection.classList.add('slide-out-left');
+                    
+                    setTimeout(() => {
+                        signupSection.classList.remove('slide-in-right');
+                        signupSection.classList.add('active');
+                        signinSection.classList.remove('transitioning', 'slide-out-left');
+                    }, 300);
+                }
+            }
+        }
+        
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = passwordInput.nextElementSibling;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                        <line x1="1" y1="1" x2="23" y2="23"/>
+                    </svg>
+                `;
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                `;
+            }
+        }
+        
+        function toggleSignupPassword() {
+            const passwordInput = document.getElementById('signup-password');
+            const toggleBtn = passwordInput.nextElementSibling;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                        <line x1="1" y1="1" x2="23" y2="23"/>
+                    </svg>
+                `;
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                `;
+            }
+        }
+        
+        function toggleConfirmPassword() {
+            const passwordInput = document.getElementById('confirm-password');
+            const toggleBtn = passwordInput.nextElementSibling;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                        <line x1="1" y1="1" x2="23" y2="23"/>
+                    </svg>
+                `;
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

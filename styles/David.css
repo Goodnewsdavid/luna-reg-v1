@@ -1,0 +1,48 @@
+:root {
+    --primary: #ff69b4; /* Bolder Pink */
+    --secondary: #7ad7f0; /* Bolder Blue */
+    --bg-light: #f8fafc;
+    --bg-content-lighter-light: #ffffff;
+    --header-bg-light: #ffffff;
+    --text-primary-dark: #334155;
+    --text-header-dark: #1e293b;
+    --text-secondary-dark: #64748b;
+    --border-color-light: #e2e8f0;
+    --border-header-light: #cbd5e1;
+    --card-shadow: rgba(0, 0, 0, 0.08);
+    --text-gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+    --button-gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+    --footer-bg-light: #f1f5f9;
+    --footer-text-primary-dark: #1e293b;
+    --footer-text-secondary-dark: #64748b;
+    --footer-text-headings-dark: #1e293b;
+    --footer-border-light: #cbd5e1;
+    --icon-bg-light: #f1f5f9;
+    --mobile-nav-bg-light: #ffffff;
+    --modal-overlay-bg: rgba(0, 0, 0, 0.5);
+    --input-bg-light: #ffffff;
+    --input-border-light: #cbd5e1;
+    --input-focus-border: var(--primary);
+    --error-text-color: #dc2626;
+    --tab-inactive-bg-light: #f1f5f9;
+    --tab-active-bg-light: #ffffff;
+}
+
+/* ==========================================================================
+==========================================================================
+   DAvid Style from here 
+   ========================================================================== */
+.border-blue-david:hover{
+    border: 2px solid #7ad7f0 !important;
+    border-radius: 20px !important;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(122, 215, 240, 0.4);
+}
+
+.border-blue-david h4:hover  {
+    background: none !important;
+}
+
+/* Removed conflicting :before pseudo-element that was overflowing the card border */
+
+

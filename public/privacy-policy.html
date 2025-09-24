@@ -9,29 +9,51 @@
     <link rel="stylesheet" href="../styles/main.css">
     <link rel="stylesheet" href="../styles/components.css">
     <link rel="stylesheet" href="../styles/responsive.css">
+    <link rel="stylesheet" href="../styles/David.css">
 </head>
 <body>
-    <!-- HEADER -->
-    <header class="header">
+    <!-- HEADER SECTION -->
+    <header class="header-luna">
         <div class="container">
             <div class="header-content">
                 <div class="logo">
-                    <a href="../index.html">
-                        <img src="../assets/logo.png" alt="LUNA SEN Regulator" class="logo-img">
-                    </a>
+                    <h1 class="luna-gradient-text">LUNA SEN Regulator</h1>
                 </div>
                 <nav class="nav">
-                    <ul class="nav-list">
+                    <ul>
                         <li><a href="../index.html" class="nav-link">Home</a></li>
-                        <li><a href="../index.html#regulatory-info" class="nav-link">Regulatory Info</a></li>
-                        <li><a href="../index.html#services" class="nav-link">Services</a></li>
-                        <li><a href="../index.html#framework" class="nav-link">Framework</a></li>
-                        <li><a href="about.html" class="nav-link">About</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#" class="nav-link">Qualifications</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="qualification-framework.html">SEN Qualification Framework</a></li>
+                                <li><a href="certificate-verification.html">Certificate Verification</a></li>
+                                <li><a href="centre-approval.html">Centre Approval</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" class="nav-link">Regulation</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="centre-registration.html">Centre Registration</a></li>
+                                <li><a href="inspection-log.html">Inspection Reports</a></li>
+                                <li><a href="whistleblower-portal.html">Report Concerns</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" class="nav-link">Support</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="ai-support-centre.html">Support Centre</a></li>
+                                <li><a href="complaints-portal.html">Complaints</a></li>
+                                <li><a href="about.html">About Us</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="../auth/auth.html" class="btn-primary-luna">Sign In</a></li>
                     </ul>
                 </nav>
-                <div class="header-actions">
-                    <a href="../auth/signin.html" class="btn btn-primary">Sign In</a>
-                </div>
+                <button class="mobile-menu-toggle" id="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </div>
     </header>
@@ -105,7 +127,7 @@
                     <h4>Regulatory Access</h4>
                     <ul>
                         <li><a href="../admin/index.html">Regulator Portal</a></li>
-                        <li><a href="../auth/signin.html">Sign In</a></li>
+                        <li><a href="../auth/auth.html">Sign In</a></li>
                         <li><a href="../index.html#framework">Regulatory Framework</a></li>
                         <li><a href="../index.html#services">Public Services</a></li>
                     </ul>

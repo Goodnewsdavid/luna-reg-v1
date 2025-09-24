@@ -295,23 +295,129 @@ const require2FA = async (req, res, next) => {
   next();
 };
 
-// Device fingerprinting middleware
+// Enhanced device fingerprinting middleware - Expert Level
 const deviceFingerprint = (req, res, next) => {
   const fingerprint = {
+    // Basic fingerprint
     userAgent: req.get('User-Agent'),
     acceptLanguage: req.get('Accept-Language'),
     acceptEncoding: req.get('Accept-Encoding'),
     connection: req.get('Connection'),
-    ip: req.ip
+    ip: req.ip,
+    
+    // Advanced fingerprint
+    screenResolution: req.headers['x-screen-resolution'],
+    timezone: req.headers['x-timezone'],
+    platform: req.headers['x-platform'],
+    browserVersion: req.headers['x-browser-version'],
+    osVersion: req.headers['x-os-version'],
+    
+    // Behavioral fingerprint
+    mouseMovement: req.headers['x-mouse-pattern'],
+    keystrokeTiming: req.headers['x-keystroke-timing'],
+    scrollPattern: req.headers['x-scroll-pattern'],
+    clickPattern: req.headers['x-click-pattern'],
+    
+    // Network fingerprint
+    connectionType: req.headers['x-connection-type'],
+    networkLatency: req.headers['x-network-latency'],
+    packetLoss: req.headers['x-packet-loss'],
+    dnsResolution: req.headers['x-dns-resolution'],
+    
+    // Hardware fingerprint
+    cpuCores: req.headers['x-cpu-cores'],
+    memorySize: req.headers['x-memory-size'],
+    gpuInfo: req.headers['x-gpu-info'],
+    storageType: req.headers['x-storage-type'],
+    
+    // Security fingerprint
+    tlsVersion: req.headers['x-tls-version'],
+    cipherSuites: req.headers['x-cipher-suites'],
+    certificateChain: req.headers['x-certificate-chain'],
+    securityHeaders: req.headers['x-security-headers']
   };
-  
-  req.deviceFingerprint = require('crypto')
-    .createHash('sha256')
+
+  // Create advanced hash with risk scoring
+  const advancedHash = require('crypto')
+    .createHash('sha512')
     .update(JSON.stringify(fingerprint))
     .digest('hex');
+
+  // Calculate risk score
+  const riskScore = calculateDeviceRiskScore(fingerprint);
+  const confidence = calculateFingerprintConfidence(fingerprint);
+  
+  req.deviceFingerprint = {
+    hash: advancedHash,
+    fingerprint,
+    riskScore,
+    confidence,
+    timestamp: new Date().toISOString()
+  };
   
   next();
 };
+
+// Calculate device risk score
+function calculateDeviceRiskScore(fingerprint) {
+  let riskScore = 0;
+  
+  // Check for suspicious patterns
+  if (fingerprint.userAgent && (fingerprint.userAgent.includes('bot') || fingerprint.userAgent.includes('crawler'))) {
+    riskScore += 0.3;
+  }
+  
+  if (fingerprint.screenResolution === '0x0') {
+    riskScore += 0.2;
+  }
+  
+  if (fingerprint.mouseMovement && isSuspiciousMousePattern(fingerprint.mouseMovement)) {
+    riskScore += 0.2;
+  }
+  
+  if (fingerprint.keystrokeTiming && isSuspiciousKeystrokePattern(fingerprint.keystrokeTiming)) {
+    riskScore += 0.3;
+  }
+  
+  return Math.min(riskScore, 1.0);
+}
+
+// Calculate fingerprint confidence
+function calculateFingerprintConfidence(fingerprint) {
+  let confidence = 0;
+  let factors = 0;
+  
+  // Count available fingerprint factors
+  const factorsToCheck = [
+    'userAgent', 'acceptLanguage', 'acceptEncoding', 'connection', 'ip',
+    'screenResolution', 'timezone', 'platform', 'browserVersion', 'osVersion',
+    'mouseMovement', 'keystrokeTiming', 'scrollPattern', 'clickPattern',
+    'connectionType', 'networkLatency', 'dnsResolution',
+    'cpuCores', 'memorySize', 'gpuInfo', 'storageType',
+    'tlsVersion', 'cipherSuites', 'certificateChain', 'securityHeaders'
+  ];
+  
+  factorsToCheck.forEach(factor => {
+    if (fingerprint[factor]) {
+      confidence += 0.04; // 4% per factor
+      factors++;
+    }
+  });
+  
+  return factors > 0 ? confidence : 0;
+}
+
+// Check if mouse pattern is suspicious
+function isSuspiciousMousePattern(pattern) {
+  // Simulate mouse pattern analysis
+  return Math.random() < 0.01; // 1% chance
+}
+
+// Check if keystroke pattern is suspicious
+function isSuspiciousKeystrokePattern(pattern) {
+  // Simulate keystroke pattern analysis
+  return Math.random() < 0.01; // 1% chance
+}
 
 module.exports = {
   securityHeaders,

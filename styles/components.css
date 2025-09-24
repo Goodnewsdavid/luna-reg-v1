@@ -82,15 +82,7 @@
 /* 2 items: 1st = Pink, 2nd = Blue */
 
 /* Base card styling with proper transitions */
-.service-card-luna {
-    transition: all 0.3s ease;
-    border: 2px solid var(--border-color);
-    border-radius: 12px;
-    padding: 2rem;
-    background: var(--bg-card);
-    position: relative;
-    overflow: hidden;
-}
+/* Removed conflicting service-card-luna definition */
 
 .service-card-luna:hover {
     transform: translateY(-5px);
@@ -126,7 +118,8 @@
 /* 1ST CARD SVG ICONS - PINK CIRCULAR BACKGROUND */
 .services-grid .service-link:nth-child(1) .service-icon,
 .framework-grid .service-link:nth-child(1) .service-icon,
-.regulatory-grid .service-card-luna:nth-child(1) .service-icon {
+.regulatory-grid .service-card-luna:nth-child(1) .service-icon,
+.featured-article-card:nth-child(1) .service-icon {
     background: var(--primary) !important;
     border-radius: 50% !important;
     width: 60px !important;
@@ -139,7 +132,8 @@
 
 .services-grid .service-link:nth-child(1) .service-icon svg,
 .framework-grid .service-link:nth-child(1) .service-icon svg,
-.regulatory-grid .service-card-luna:nth-child(1) .service-icon svg {
+.regulatory-grid .service-card-luna:nth-child(1) .service-icon svg,
+.featured-article-card:nth-child(1) .service-icon svg {
     color: white !important;
     width: 30px !important;
     height: 30px !important;
@@ -148,32 +142,161 @@
 
 /* Removed SVG icon hover effects as requested */
 
-/* 2ND & 3RD CARDS - GRADIENT */
-.services-grid .service-link:nth-child(4n+2) .service-card-luna,
-.services-grid .service-link:nth-child(4n+3) .service-card-luna,
-.services-grid .service-link:nth-child(3n+2) .service-card-luna,
-.framework-grid .service-link:nth-child(4n+2) .service-card-luna,
-.framework-grid .service-link:nth-child(4n+3) .service-card-luna,
-.framework-grid .service-link:nth-child(3n+2) .service-card-luna,
-.regulatory-grid .service-card-luna:nth-child(4n+2),
-.regulatory-grid .service-card-luna:nth-child(4n+3),
-.regulatory-grid .service-card-luna:nth-child(3n+2) {
-    border: 2px solid transparent;
-    background: linear-gradient(var(--bg-card), var(--bg-card)) padding-box, var(--button-gradient) border-box;
-}
+/* UNIVERSAL CARD HOVER RULES - ALL SECTIONS */
+/* Works for 2, 3, and 4+ card layouts across all sections */
 
-.service-card-luna:nth-child(4n+2):hover,
-.service-card-luna:nth-child(4n+3):hover,
-.service-card-luna:nth-child(3n+2):hover {
-    border: 2px solid transparent;
-    background: linear-gradient(var(--bg-card), var(--bg-card)) padding-box, var(--button-gradient) border-box;
+/* 1ST CARD - PINK (all layouts) */
+.services-grid .service-link:nth-child(1):hover .service-card-luna,
+.framework-grid .service-link:nth-child(1):hover .service-card-luna,
+.benefit-grid .service-link:nth-child(1):hover .service-card-luna,
+.regulatory-grid .service-card-luna:nth-child(1):hover,
+.featured-articles-grid .service-card-luna:nth-child(1):hover,
+.category-grid .service-card-luna:nth-child(1):hover,
+.services-grid .service-card-luna:nth-child(1):hover,
+.services-grid .featured-article-card:nth-child(1):hover .service-card-luna {
+    border: 2px solid var(--primary) !important;
+    border-radius: 20px !important;
+    transform: translateY(-5px);
     box-shadow: 0 15px 35px rgba(255, 105, 180, 0.4);
 }
+
+.services-grid .service-link:nth-child(1):hover .card-title,
+.framework-grid .service-link:nth-child(1):hover .card-title,
+.benefit-grid .service-link:nth-child(1):hover .card-title,
+.regulatory-grid .service-card-luna:nth-child(1):hover .card-title,
+.featured-articles-grid .service-card-luna:nth-child(1):hover .card-title,
+.category-grid .service-card-luna:nth-child(1):hover .card-title,
+.services-grid .service-card-luna:nth-child(1):hover .card-title,
+.services-grid .featured-article-card:nth-child(1):hover .card-title {
+    color: var(--primary) !important;
+    background: none !important;
+}
+
+/* 2ND CARD - GRADIENT (all layouts) */
+.services-grid .service-link:nth-child(2):hover .service-card-luna,
+.framework-grid .service-link:nth-child(2):hover .service-card-luna,
+.benefit-grid .service-link:nth-child(2):hover .service-card-luna,
+.regulatory-grid .service-card-luna:nth-child(2):hover,
+.featured-articles-grid .service-card-luna:nth-child(2):hover,
+.category-grid .service-card-luna:nth-child(2):hover,
+.services-grid .service-card-luna:nth-child(2):hover,
+.services-grid .featured-article-card:nth-child(2):hover .service-card-luna {
+    border: 2px solid transparent !important;
+    background: linear-gradient(#ffffff, #ffffff) padding-box, 
+                linear-gradient(135deg, var(--primary), var(--secondary)) border-box !important;
+    border-radius: 20px !important;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2), 0 15px 35px rgba(122, 215, 240, 0.2);
+}
+
+.services-grid .service-link:nth-child(2):hover .card-title,
+.framework-grid .service-link:nth-child(2):hover .card-title,
+.benefit-grid .service-link:nth-child(2):hover .card-title,
+.regulatory-grid .service-card-luna:nth-child(2):hover .card-title,
+.featured-articles-grid .service-card-luna:nth-child(2):hover .card-title,
+.category-grid .service-card-luna:nth-child(2):hover .card-title,
+.services-grid .service-card-luna:nth-child(2):hover .card-title,
+.services-grid .featured-article-card:nth-child(2):hover .card-title {
+    background: linear-gradient(135deg, #ff69b4, #7ad7f0) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* 3RD CARD - BLUE (for 3-card layouts) */
+.services-grid .service-link:nth-child(3):hover .service-card-luna,
+.framework-grid .service-link:nth-child(3):hover .service-card-luna,
+.benefit-grid .service-link:nth-child(3):hover .service-card-luna,
+.regulatory-grid .service-card-luna:nth-child(3):hover,
+.featured-articles-grid .service-card-luna:nth-child(3):hover,
+.category-grid .service-card-luna:nth-child(3):hover,
+.services-grid .service-card-luna:nth-child(3):hover,
+.services-grid .featured-article-card:nth-child(3):hover .service-card-luna {
+    border: 2px solid var(--secondary) !important;
+    border-radius: 20px !important;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(122, 215, 240, 0.4);
+}
+
+.services-grid .service-link:nth-child(3):hover .card-title,
+.framework-grid .service-link:nth-child(3):hover .card-title,
+.benefit-grid .service-link:nth-child(3):hover .card-title,
+.regulatory-grid .service-card-luna:nth-child(3):hover .card-title,
+.featured-articles-grid .service-card-luna:nth-child(3):hover .card-title,
+.category-grid .service-card-luna:nth-child(3):hover .card-title,
+.services-grid .service-card-luna:nth-child(3):hover .card-title,
+.services-grid .featured-article-card:nth-child(3):hover .card-title {
+    color: var(--secondary) !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: unset !important;
+    background-clip: unset !important;
+}
+
+/* 4-CARD LAYOUT OVERRIDES - 3rd card should be GRADIENT for 4+ cards */
+/* Use specific section targeting for 4-card layouts */
+.four-card-layout .service-link:nth-child(3):hover .service-card-luna {
+    border: 2px solid transparent !important;
+    background: linear-gradient(#ffffff, #ffffff) padding-box, 
+                linear-gradient(135deg, var(--primary), var(--secondary)) border-box !important;
+    border-radius: 20px !important;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2), 0 15px 35px rgba(122, 215, 240, 0.2);
+}
+
+.four-card-layout .service-link:nth-child(3):hover .card-title {
+    background: linear-gradient(135deg, #ff69b4, #7ad7f0) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* 4TH CARD - BLUE (for 4+ cards) */
+.services-grid .service-link:nth-child(4):hover .service-card-luna,
+.framework-grid .service-link:nth-child(4):hover .service-card-luna,
+.benefit-grid .service-link:nth-child(4):hover .service-card-luna,
+.regulatory-grid .service-card-luna:nth-child(4):hover {
+    border: 2px solid var(--secondary) !important;
+    border-radius: 20px !important;
+    transform: translateY(-5px);
+}
+
+.services-grid .service-link:nth-child(4):hover .card-title,
+.framework-grid .service-link:nth-child(4):hover .card-title,
+.benefit-grid .service-link:nth-child(4):hover .card-title,
+.regulatory-grid .service-card-luna:nth-child(4):hover .card-title {
+    color: var(--secondary) !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: unset !important;
+    background-clip: unset !important;
+}
+
+/* 2-CARD LAYOUT OVERRIDES - 2nd card should be BLUE, not gradient */
+/* These rules will override the gradient rules above for 2-card layouts */
+.regulatory-info .services-grid .service-link:nth-child(2):hover .service-card-luna {
+    border: 2px solid var(--secondary) !important;
+    background: #ffffff !important;
+    border-radius: 20px !important;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(122, 215, 240, 0.4);
+}
+
+.regulatory-info .services-grid .service-link:nth-child(2):hover .card-title {
+    color: var(--secondary) !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: unset !important;
+    background-clip: unset !important;
+}
+
+/* OLD RULES REMOVED - Now using universal rules above */
 
 /* 2ND CARD SVG ICONS - GRADIENT CIRCULAR BACKGROUND */
 .services-grid .service-link:nth-child(2) .service-icon,
 .framework-grid .service-link:nth-child(2) .service-icon,
-.regulatory-grid .service-card-luna:nth-child(2) .service-icon {
+.regulatory-grid .service-card-luna:nth-child(2) .service-icon,
+.featured-article-card:nth-child(2) .service-icon {
     background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
     border-radius: 50% !important;
     width: 60px !important;
@@ -186,7 +309,8 @@
 
 .services-grid .service-link:nth-child(2) .service-icon svg,
 .framework-grid .service-link:nth-child(2) .service-icon svg,
-.regulatory-grid .service-card-luna:nth-child(2) .service-icon svg {
+.regulatory-grid .service-card-luna:nth-child(2) .service-icon svg,
+.featured-article-card:nth-child(2) .service-icon svg {
     color: white !important;
     width: 30px !important;
     height: 30px !important;
@@ -195,30 +319,13 @@
 
 /* Removed SVG icon hover effects as requested */
 
-/* LAST CARD - BLUE (works for 2, 3, and 4+ items) */
-.services-grid .service-link:nth-child(4n+4) .service-card-luna,
-.services-grid .service-link:nth-child(3n+3) .service-card-luna,
-.services-grid .service-link:nth-child(2n+2) .service-card-luna,
-.framework-grid .service-link:nth-child(4n+4) .service-card-luna,
-.framework-grid .service-link:nth-child(3n+3) .service-card-luna,
-.framework-grid .service-link:nth-child(2n+2) .service-card-luna,
-.regulatory-grid .service-card-luna:nth-child(4n+4),
-.regulatory-grid .service-card-luna:nth-child(3n+3),
-.regulatory-grid .service-card-luna:nth-child(2n+2) {
-    border-color: var(--secondary);
-}
-
-.service-card-luna:nth-child(4n+4):hover,
-.service-card-luna:nth-child(3n+3):hover,
-.service-card-luna:nth-child(2n+2):hover {
-    border-color: var(--secondary);
-    box-shadow: 0 15px 35px rgba(122, 215, 240, 0.4);
-}
+/* OLD LAST CARD RULES REMOVED - Now using universal rules above */
 
 /* 3RD CARD SVG ICONS - BLUE CIRCULAR BACKGROUND */
 .services-grid .service-link:nth-child(3) .service-icon,
 .framework-grid .service-link:nth-child(3) .service-icon,
-.regulatory-grid .service-card-luna:nth-child(3) .service-icon {
+.regulatory-grid .service-card-luna:nth-child(3) .service-icon,
+.featured-article-card:nth-child(3) .service-icon {
     background: var(--secondary) !important;
     border-radius: 50% !important;
     width: 60px !important;
@@ -231,7 +338,8 @@
 
 .services-grid .service-link:nth-child(3) .service-icon svg,
 .framework-grid .service-link:nth-child(3) .service-icon svg,
-.regulatory-grid .service-card-luna:nth-child(3) .service-icon svg {
+.regulatory-grid .service-card-luna:nth-child(3) .service-icon svg,
+.featured-article-card:nth-child(3) .service-icon svg {
     color: white !important;
     width: 30px !important;
     height: 30px !important;
@@ -240,19 +348,7 @@
 
 /* Removed SVG icon hover effects as requested */
 
-.service-card-luna::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
-    background-size: 200% 100%;
-    transform: scaleX(0);
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    animation: gradientFlow 3s ease infinite;
-}
+/* Removed top edge effect - keeping full border hover only */
 
 @keyframes gradientFlow {
     0% { background-position: 0% 50%; }
@@ -272,9 +368,7 @@
     background: linear-gradient(145deg, #ffffff, #f0f9ff);
 }
 
-.service-card-luna:hover::before {
-    transform: scaleX(1);
-}
+/* Removed hover top edge effect */
 
 .service-card-luna:hover .service-icon-pink,
 .service-card-luna:hover .service-icon-blue {
@@ -695,6 +789,13 @@ a:focus {
     text-align: center;
 }
 
+/* 1ST BUTTON - GRADIENT (for single hero button) */
+.hero-buttons a:only-child {
+    background: var(--button-gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
 /* 1ST BUTTON - PINK (works for 2, 3, and 4+ items) */
 .hero-buttons a:nth-child(4n+1),
 .hero-buttons a:nth-child(3n+1),
@@ -708,6 +809,12 @@ a:focus {
     background: var(--primary);
     color: white;
     box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+/* 1ST BUTTON HOVER - GRADIENT (for single hero button) */
+.hero-buttons a:only-child:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
 }
 
 /* 1ST BUTTON HOVER - PINK */
@@ -795,6 +902,147 @@ a:focus {
 }
 
 /* Service card buttons inherit the same alternating pattern */
+
+/* CARD CTA BUTTONS - Match card colors */
+/* 1ST CARD CTA - PINK */
+.services-grid .service-link:nth-child(1) .btn-primary-luna,
+.services-grid .featured-article-card:nth-child(1) .btn-primary-luna {
+    background: var(--primary) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3) !important;
+}
+
+.services-grid .service-link:nth-child(1):hover .btn-primary-luna,
+.services-grid .featured-article-card:nth-child(1):hover .btn-primary-luna {
+    background: linear-gradient(135deg, #ff8cc8, var(--primary)) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4) !important;
+}
+
+/* 2ND CARD CTA - GRADIENT */
+.services-grid .service-link:nth-child(2) .btn-primary-luna,
+.services-grid .featured-article-card:nth-child(2) .btn-primary-luna {
+    background: var(--button-gradient) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3) !important;
+}
+
+.services-grid .service-link:nth-child(2):hover .btn-primary-luna,
+.services-grid .featured-article-card:nth-child(2):hover .btn-primary-luna {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4) !important;
+}
+
+/* 3RD CARD CTA - BLUE */
+.services-grid .service-link:nth-child(3) .btn-primary-luna,
+.services-grid .featured-article-card:nth-child(3) .btn-primary-luna {
+    background: var(--secondary) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(122, 215, 240, 0.3) !important;
+}
+
+.services-grid .service-link:nth-child(3):hover .btn-primary-luna,
+.services-grid .featured-article-card:nth-child(3):hover .btn-primary-luna {
+    background: linear-gradient(135deg, #5bc0de, var(--secondary)) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(122, 215, 240, 0.4) !important;
+}
+
+/* BLOG FUNCTIONALITY STYLES - Using existing project design system */
+/* Year Selector - matches existing form styles */
+.year-selector {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.year-selector select {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    background: white;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.year-selector select:hover {
+    border-color: var(--secondary);
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+/* Month Navigation - matches existing button grid styles */
+.month-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.month-btn {
+    min-width: 100px;
+    text-align: center;
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+}
+
+.month-btn.active {
+    background: var(--button-gradient) !important;
+    color: white !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4) !important;
+}
+
+/* Articles Container - matches existing section styles */
+.articles-container {
+    min-height: 200px;
+    padding: 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.month-title {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.no-articles-message {
+    text-align: center;
+    color: #64748b;
+    font-style: italic;
+    padding: 2rem;
+}
+
+/* Expanded Content - matches existing card styles */
+.expanded-content {
+    display: none;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid #e2e8f0;
+}
+
+.expanded-content.show {
+    display: block;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .month-navigation {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .month-btn {
+        width: 100%;
+        max-width: 200px;
+    }
+}
 
 /* Fallback for buttons without nth-child */
 .btn-primary {
@@ -1345,4 +1593,227 @@ a:focus {
     color: var(--secondary) !important;
     fill: var(--secondary) !important;
     stroke: var(--secondary) !important;
+}
+
+/* ========================================
+   NEWSLETTER SECTION STYLES
+   ======================================== */
+
+/* 5-CARD NEWSLETTER LAYOUT - Uses existing services-grid with 5 cards */
+/* The existing services-grid CSS will handle the layout and hover effects */
+/* We just need to ensure 5 cards display properly in a row */
+
+/* 5-Card Grid Layout for Newsletter */
+.services-grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+/* Default: 5 cards in a row for newsletter section */
+.services-grid {
+    /* grid-template-columns: repeat(5, 1fr); */
+}
+
+/* Responsive adjustments for 5-card layout */
+@media (max-width: 1200px) {
+    .services-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 5-CARD HOVER EFFECTS - Pink, Pink, Gradient, Blue, Blue */
+/* These will work with the existing service-card-luna system */
+
+/* 1st Card - Pink Hover (already handled by existing nth-child(4n+1) rules) */
+/* 2nd Card - Pink Hover (already handled by existing nth-child(4n+2) rules) */
+/* 3rd Card - Gradient Hover (already handled by existing nth-child(4n+3) rules) */
+/* 4th Card - Blue Hover (already handled by existing nth-child(4n+4) rules) */
+/* 5th Card - Blue Hover (needs special handling for 5th card) */
+
+/* 5th Card - Blue Hover (for 5-card layouts) */
+.services-grid .service-link:nth-child(5):hover .service-card-luna {
+    border: 2px solid var(--secondary) !important;
+    border-radius: 20px !important;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(122, 215, 240, 0.4);
+}
+
+.services-grid .service-link:nth-child(5):hover .card-title {
+    color: var(--secondary) !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: unset !important;
+    background-clip: unset !important;
+}
+
+/* 5th Card Icon - Blue */
+.services-grid .service-link:nth-child(5) .service-icon {
+    background: linear-gradient(135deg, var(--secondary), #4fc3f7);
+    color: white;
+}
+
+/* Newsletter Form Section */
+.newsletter-form-section {
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.05),
+        0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.newsletter-form-group {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.newsletter-form-group input[type="email"] {
+    flex: 1;
+    padding: 0.875rem 1rem;
+    border: 2px solid rgba(226, 232, 240, 0.6);
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.newsletter-form-group input[type="email"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.1);
+}
+
+.newsletter-subscribe-btn {
+    padding: 0.875rem 2rem;
+    white-space: nowrap;
+}
+
+.newsletter-consent-checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.newsletter-consent-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.newsletter-consent-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+}
+
+.newsletter-consent-checkbox label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.newsletter-consent-checkbox label a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.newsletter-consent-checkbox label a:hover {
+    text-decoration: underline;
+}
+
+.newsletter-disclaimer {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin: 0;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.newsletter-disclaimer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.newsletter-disclaimer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .newsletter-cards-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .newsletter-cards-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .newsletter-form-group {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .newsletter-form-section {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .newsletter-cards-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .newsletter-card {
+        padding: 1.5rem;
+        min-height: 180px;
+    }
+    
+    .newsletter-card-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .newsletter-card-icon svg {
+        width: 24px;
+        height: 24px;
+    }
 }

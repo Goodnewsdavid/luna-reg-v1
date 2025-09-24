@@ -10,7 +10,7 @@ if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
 }
 
-// Initialize database structure
+// Initialize database structure - Enhanced for Ofqual-equivalent SEN regulation
 const initializeDatabase = () => {
   const defaultData = {
     users: [],
@@ -27,18 +27,44 @@ const initializeDatabase = () => {
     passwordResets: [],
     notifications: [],
     auditLogs: [],
-                    aiAgents: [],
-                aiConversations: [],
-                lunaLearningRecords: [],
-                systemSettings: {
-      version: '1.0.0',
+    aiAgents: [],
+    aiConversations: [],
+    lunaLearningRecords: [],
+    // Enhanced Ofqual-equivalent data structures
+    awardingBodies: [],
+    qualificationFrameworks: [],
+    assessmentStandards: [],
+    regulatoryCases: [],
+    complianceViolations: [],
+    crisisEvents: [],
+    ministerialReports: [],
+    systemSettings: {
+      version: '2.0.0',
       lastBackup: null,
       maintenanceMode: false,
       features: {
         aiSupport: true,
         payments: true,
         emailNotifications: true,
-        fileUploads: true
+        fileUploads: true,
+        ofqualCompliance: true,
+        senSpecialization: true,
+        multiLanguage: true,
+        crisisManagement: true,
+        automatedCompliance: true
+      },
+      // Ofqual-equivalent settings
+      regulatorySettings: {
+        qualificationLevels: [1, 2, 3, 4, 5, 6, 7, 8],
+        creditSystem: 'RQF',
+        assessmentMethods: ['Portfolio', 'Observation', 'Written', 'Practical', 'Reasonable Adjustments'],
+        supportArrangements: ['Accessibility', 'Reasonable Adjustments', 'Personal Support', 'Technology Support'],
+        complianceThresholds: {
+          critical: 0,
+          high: 3,
+          medium: 10,
+          low: 25
+        }
       }
     }
   };

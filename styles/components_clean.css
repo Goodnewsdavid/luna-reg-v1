@@ -1,0 +1,413 @@
+/* ==========================================================================
+   LUNA Regulator - Component Styles (BULLETPROOF CONSISTENCY)
+   ========================================================================== */
+
+/* ===== SECTION DIVIDERS ===== */
+.section-divider {
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--primary), var(--secondary), transparent);
+    border: none;
+    margin: 4rem 0;
+}
+
+.section-divider-thick {
+    height: 5px;
+    background: linear-gradient(90deg, transparent 0%, var(--primary) 15%, var(--secondary) 85%, transparent 100%);
+    border: none;
+    margin: 4rem 0;
+    border-radius: 3px;
+    box-shadow: 0 3px 12px rgba(255, 105, 180, 0.4);
+}
+
+.section-divider-thin {
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--primary) 25%, var(--secondary) 75%, transparent 100%);
+    border: none;
+    margin: 2rem 0;
+    border-radius: 1px;
+    box-shadow: 0 1px 6px rgba(255, 105, 180, 0.2);
+}
+
+/* ===== SERVICE ICONS ===== */
+.service-icon {
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.service-icon svg {
+    width: 30px;
+    height: 30px;
+    margin: 0 auto;
+    stroke-width: 2;
+}
+
+/* ===== SERVICE CARDS ===== */
+.service-card-luna {
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.05),
+        0 1px 3px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 2px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* ===== CARD HOVER RULES - BULLETPROOF CONSISTENCY ===== */
+/* 2-card layout: 1st pink, 2nd blue */
+/* 3-card layout: 1st pink, 2nd gradient, 3rd blue */
+/* 4-card layout: 1st pink, 2nd gradient, 3rd blue, 4th pink (repeat) */
+
+/* 1ST CARD - PINK (all layouts) */
+.services-grid .service-link:nth-child(4n+1):hover .service-card-luna,
+.services-grid .service-link:nth-child(3n+1):hover .service-card-luna,
+.services-grid .service-link:nth-child(2n+1):hover .service-card-luna,
+.framework-grid .service-link:nth-child(4n+1):hover .service-card-luna,
+.framework-grid .service-link:nth-child(3n+1):hover .service-card-luna,
+.framework-grid .service-link:nth-child(2n+1):hover .service-card-luna,
+.regulatory-grid .service-card-luna:nth-child(4n+1):hover,
+.regulatory-grid .service-card-luna:nth-child(3n+1):hover,
+.regulatory-grid .service-card-luna:nth-child(2n+1):hover {
+    border: 2px solid var(--primary) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.4);
+}
+
+.services-grid .service-link:nth-child(4n+1):hover .service-icon,
+.services-grid .service-link:nth-child(3n+1):hover .service-icon,
+.services-grid .service-link:nth-child(2n+1):hover .service-icon,
+.framework-grid .service-link:nth-child(4n+1):hover .service-icon,
+.framework-grid .service-link:nth-child(3n+1):hover .service-icon,
+.framework-grid .service-link:nth-child(2n+1):hover .service-icon,
+.regulatory-grid .service-card-luna:nth-child(4n+1):hover .service-icon,
+.regulatory-grid .service-card-luna:nth-child(3n+1):hover .service-icon,
+.regulatory-grid .service-card-luna:nth-child(2n+1):hover .service-icon {
+    background: var(--primary) !important;
+    color: white !important;
+    border-radius: 50% !important;
+    width: 60px !important;
+    height: 60px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 1rem !important;
+}
+
+.services-grid .service-link:nth-child(4n+1):hover .card-title,
+.services-grid .service-link:nth-child(3n+1):hover .card-title,
+.services-grid .service-link:nth-child(2n+1):hover .card-title,
+.framework-grid .service-link:nth-child(4n+1):hover .card-title,
+.framework-grid .service-link:nth-child(3n+1):hover .card-title,
+.framework-grid .service-link:nth-child(2n+1):hover .card-title,
+.regulatory-grid .service-card-luna:nth-child(4n+1):hover .card-title,
+.regulatory-grid .service-card-luna:nth-child(3n+1):hover .card-title,
+.regulatory-grid .service-card-luna:nth-child(2n+1):hover .card-title {
+    color: var(--primary) !important;
+    background: none !important;
+}
+
+/* 2ND CARD - GRADIENT (3+ cards only) */
+.services-grid .service-link:nth-child(4n+2):hover .service-card-luna,
+.services-grid .service-link:nth-child(3n+2):hover .service-card-luna,
+.framework-grid .service-link:nth-child(4n+2):hover .service-card-luna,
+.framework-grid .service-link:nth-child(3n+2):hover .service-card-luna,
+.regulatory-grid .service-card-luna:nth-child(4n+2):hover,
+.regulatory-grid .service-card-luna:nth-child(3n+2):hover {
+    border: 2px solid transparent !important;
+    background: linear-gradient(#ffffff, #ffffff) padding-box, 
+                linear-gradient(135deg, var(--primary), var(--secondary)) border-box !important;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2), 0 15px 35px rgba(122, 215, 240, 0.2);
+}
+
+.services-grid .service-link:nth-child(4n+2):hover .service-icon,
+.services-grid .service-link:nth-child(3n+2):hover .service-icon,
+.framework-grid .service-link:nth-child(4n+2):hover .service-icon,
+.framework-grid .service-link:nth-child(3n+2):hover .service-icon,
+.regulatory-grid .service-card-luna:nth-child(4n+2):hover .service-icon,
+.regulatory-grid .service-card-luna:nth-child(3n+2):hover .service-icon {
+    background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+    color: white !important;
+    border-radius: 50% !important;
+    width: 60px !important;
+    height: 60px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 1rem !important;
+}
+
+.services-grid .service-link:nth-child(4n+2):hover .card-title,
+.services-grid .service-link:nth-child(3n+2):hover .card-title,
+.framework-grid .service-link:nth-child(4n+2):hover .card-title,
+.framework-grid .service-link:nth-child(3n+2):hover .card-title,
+.regulatory-grid .service-card-luna:nth-child(4n+2):hover .card-title,
+.regulatory-grid .service-card-luna:nth-child(3n+2):hover .card-title {
+    background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* 3RD CARD - GRADIENT (4+ cards) / BLUE (3 cards only) */
+.services-grid .service-link:nth-child(4n+3):hover .service-card-luna,
+.framework-grid .service-link:nth-child(4n+3):hover .service-card-luna,
+.regulatory-grid .service-card-luna:nth-child(4n+3):hover {
+    border: 2px solid transparent !important;
+    background: linear-gradient(#ffffff, #ffffff) padding-box, 
+                linear-gradient(135deg, var(--primary), var(--secondary)) border-box !important;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2), 0 15px 35px rgba(122, 215, 240, 0.2);
+}
+
+.services-grid .service-link:nth-child(4n+3):hover .service-icon,
+.framework-grid .service-link:nth-child(4n+3):hover .service-icon,
+.regulatory-grid .service-card-luna:nth-child(4n+3):hover .service-icon {
+    background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+    color: white !important;
+    border-radius: 50% !important;
+    width: 60px !important;
+    height: 60px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 1rem !important;
+}
+
+.services-grid .service-link:nth-child(4n+3):hover .card-title,
+.framework-grid .service-link:nth-child(4n+3):hover .card-title,
+.regulatory-grid .service-card-luna:nth-child(4n+3):hover .card-title {
+    background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* 3RD CARD - BLUE (3 cards only) */
+.services-grid .service-link:nth-child(3n+3):hover .service-card-luna,
+.framework-grid .service-link:nth-child(3n+3):hover .service-card-luna,
+.regulatory-grid .service-card-luna:nth-child(3n+3):hover {
+    border: 2px solid var(--secondary) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(122, 215, 240, 0.4);
+}
+
+.services-grid .service-link:nth-child(3n+3):hover .service-icon,
+.framework-grid .service-link:nth-child(3n+3):hover .service-icon,
+.regulatory-grid .service-card-luna:nth-child(3n+3):hover .service-icon {
+    background: var(--secondary) !important;
+    color: white !important;
+    border-radius: 50% !important;
+    width: 60px !important;
+    height: 60px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 1rem !important;
+}
+
+.services-grid .service-link:nth-child(3n+3):hover .card-title,
+.framework-grid .service-link:nth-child(3n+3):hover .card-title,
+.regulatory-grid .service-card-luna:nth-child(3n+3):hover .card-title {
+    color: var(--secondary) !important;
+    background: none !important;
+}
+
+/* 4TH CARD - BLUE (4+ cards only) */
+.services-grid .service-link:nth-child(4n+4):hover .service-card-luna,
+.framework-grid .service-link:nth-child(4n+4):hover .service-card-luna,
+.regulatory-grid .service-card-luna:nth-child(4n+4):hover {
+    border: 2px solid var(--secondary) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(122, 215, 240, 0.4);
+}
+
+.services-grid .service-link:nth-child(4n+4):hover .service-icon,
+.framework-grid .service-link:nth-child(4n+4):hover .service-icon,
+.regulatory-grid .service-card-luna:nth-child(4n+4):hover .service-icon {
+    background: var(--secondary) !important;
+    color: white !important;
+    border-radius: 50% !important;
+    width: 60px !important;
+    height: 60px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 1rem !important;
+}
+
+.services-grid .service-link:nth-child(4n+4):hover .card-title,
+.framework-grid .service-link:nth-child(4n+4):hover .card-title,
+.regulatory-grid .service-card-luna:nth-child(4n+4):hover .card-title {
+    color: var(--secondary) !important;
+    background: none !important;
+}
+
+/* 2-CARD LAYOUT: 2ND CARD = BLUE */
+.services-grid .service-link:nth-child(2n+2):hover .service-card-luna,
+.framework-grid .service-link:nth-child(2n+2):hover .service-card-luna,
+.regulatory-grid .service-card-luna:nth-child(2n+2):hover {
+    border: 2px solid var(--secondary) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(122, 215, 240, 0.4);
+}
+
+.services-grid .service-link:nth-child(2n+2):hover .service-icon,
+.framework-grid .service-link:nth-child(2n+2):hover .service-icon,
+.regulatory-grid .service-card-luna:nth-child(2n+2):hover .service-icon {
+    background: var(--secondary) !important;
+    color: white !important;
+    border-radius: 50% !important;
+    width: 60px !important;
+    height: 60px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 1rem !important;
+}
+
+.services-grid .service-link:nth-child(2n+2):hover .card-title,
+.framework-grid .service-link:nth-child(2n+2):hover .card-title,
+.regulatory-grid .service-card-luna:nth-child(2n+2):hover .card-title {
+    color: var(--secondary) !important;
+    background: none !important;
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary-luna {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-primary-luna:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+}
+
+.btn-secondary-luna {
+    background: transparent;
+    color: var(--primary);
+    padding: 12px 24px;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-secondary-luna:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    padding: 3rem 0 1rem;
+    margin-top: 4rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.footer-section {
+    margin-bottom: 2rem;
+}
+
+.footer-logo h2 {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.footer-tagline {
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.footer-links h4 {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: #a0a0a0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.footer-copyright {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid #333;
+    color: #a0a0a0;
+    font-size: 0.9rem;
+}
+
+.copyright-text-gradient {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .service-card-luna {
+        padding: 1.5rem;
+        min-height: 240px;
+    }
+    
+    .footer-container {
+        padding: 0 1rem;
+    }
+    
+    .footer-section {
+        margin-bottom: 1.5rem;
+    }
+}

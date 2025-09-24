@@ -13,28 +13,202 @@
     <link rel="stylesheet" href="../styles/main.css">
     <link rel="stylesheet" href="../styles/components.css">
     <link rel="stylesheet" href="../styles/responsive.css">
+    <link rel="stylesheet" href="css/whistleblower-portal.css">
     
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- HEADER SECTION -->
-    <header class="header">
+    <header class="header-luna">
         <div class="container">
             <div class="header-content">
                 <div class="logo">
-                    <h1>LUNA Regulator</h1>
-                    <p>Whistleblower Portal</p>
+                 <h1 class="luna-gradient-text">LUNA SEN Regulator</h1>
                 </div>
                 <nav class="nav">
                     <ul>
-                        <li><a href="../index.html">Home</a></li>
-                        <li><a href="#report">Report Issue</a></li>
-                        <li><a href="#protection">Protection</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="../index.html" class="nav-link">Home</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#" class="nav-link">Qualifications</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="qualification-framework.html">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">SEN Qualification Framework</div>
+                                        <div class="dropdown-subtitle">NQF-compliant standards for SEN learners</div>
+                                    </div>
+                                </a></li>
+                                <li><a href="certificate-verification.html">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">Certificate Verification</div>
+                                        <div class="dropdown-subtitle">Verify educational certificates online</div>
+                                    </div>
+                                </a></li>
+                                <li><a href="centre-approval.html">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">Centre Approval</div>
+                                        <div class="dropdown-subtitle">Comprehensive approval process</div>
+                                    </div>
+                                </a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" class="nav-link">Regulation</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="centre-registration.html">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">Centre Registration</div>
+                                        <div class="dropdown-subtitle">Register your educational centre</div>
+                                    </div>
+                                </a></li>
+                                <li><a href="inspection-log.html">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">Inspection Reports</div>
+                                        <div class="dropdown-subtitle">View regulatory inspection logs</div>
+                                    </div>
+                                </a></li>
+                                <li><a href="whistleblower-portal.html" class="current-page">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">Report Concerns</div>
+                                        <div class="dropdown-subtitle">Whistleblower portal for reporting</div>
+                                    </div>
+                                </a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" class="nav-link">Support</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="ai-support-centre.html">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M12 2.25a9.75 9.75 0 100 19.5 9.75 9.75 0 000-19.5z" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">Support Centre</div>
+                                        <div class="dropdown-subtitle">AI-powered regulatory guidance</div>
+                                    </div>
+                                </a></li>
+                                <li><a href="complaints-portal.html">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">Complaints</div>
+                                        <div class="dropdown-subtitle">Submit and track complaints</div>
+                                    </div>
+                                </a></li>
+                                <li><a href="about.html">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">About Us</div>
+                                        <div class="dropdown-subtitle">Learn about LUNA Regulator</div>
+                                    </div>
+                                </a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" class="nav-link">Access</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="../auth/auth.html">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">Sign In</div>
+                                        <div class="dropdown-subtitle">Access your account</div>
+                                    </div>
+                                </a></li>
+                                <li><a href="../admin/index.html">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10v11M20 10v11" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">Government Oversight</div>
+                                        <div class="dropdown-subtitle">Ministerial & Parliamentary access</div>
+                                    </div>
+                                </a></li>
+                                <li><a href="../founder/admin.html">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">Founder Portal</div>
+                                        <div class="dropdown-subtitle">Business metrics & performance</div>
+                                    </div>
+                                </a></li>
+                                <li><a href="../centre/index.html">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">Centre Portal</div>
+                                        <div class="dropdown-subtitle">Educational centre access</div>
+                                    </div>
+                                </a></li>
+                                <li><a href="../awarding-body/index.html">
+                                    <div class="dropdown-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-content">
+                                        <div class="dropdown-title">Awarding Body Portal</div>
+                                        <div class="dropdown-subtitle">Awarding body access</div>
+                                    </div>
+                                </a></li>
+                            </ul>
+                        </li>
                     </ul>
                 </nav>
-                <div class="mobile-menu-toggle">
+                <div class="nav-actions">
+                    <a href="../auth/auth.html" class="btn-login">Sign In</a>
+                </div>
+                <div class="mobile-menu-toggle" id="mobile-menu-btn">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -44,22 +218,51 @@
     </header>
 
     <!-- MAIN CONTENT -->
-    <main>
+    <main class="whistleblower-container">
         <!-- HERO SECTION -->
-        <section class="hero">
+        <section class="whistleblower-hero">
             <div class="container">
-                <div class="hero-content">
-                    <h2>Whistleblower Portal</h2>
+                <div class="whistleblower-hero-content">
+                    <h1>Whistleblower Portal</h1>
                     <p>Secure and confidential reporting for regulatory concerns and compliance issues in SEN/Neurodiverse education.</p>
+                    <div class="hero-features">
+                        <div class="hero-feature">
+                            <div class="hero-feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                            </div>
+                            <div class="hero-feature-label">100% Confidential</div>
+                        </div>
+                        <div class="hero-feature">
+                            <div class="hero-feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3-1m-3 1l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+                                </svg>
+                            </div>
+                            <div class="hero-feature-label">Legal Protection</div>
+                        </div>
+                        <div class="hero-feature">
+                            <div class="hero-feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                            </div>
+                            <div class="hero-feature-label">Safe Reporting</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- REPORT SECTION -->
-        <section id="report" class="section">
+        <section id="report" class="whistleblower-section">
             <div class="container">
                 <h2 class="section-title">Report an Issue</h2>
                 <div class="report-form-container">
+                    <div class="security-badge">
+                        Your report is encrypted and secure
+                    </div>
                     <form class="whistleblower-form">
                         <div class="form-group">
                             <label for="issue-type">Type of Issue</label>
@@ -98,23 +301,43 @@
         </section>
 
         <!-- PROTECTION SECTION -->
-        <section id="protection" class="section">
+        <section id="protection" class="whistleblower-section">
             <div class="container">
                 <h2 class="section-title">Whistleblower Protection</h2>
                 <div class="protection-grid">
                     <div class="protection-card">
+                        <div class="protection-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                        </div>
                         <h3>Confidentiality</h3>
                         <p>All reports are handled with strict confidentiality. Your identity will be protected unless you choose to disclose it.</p>
                     </div>
                     <div class="protection-card">
+                        <div class="protection-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3-1m-3 1l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+                            </svg>
+                        </div>
                         <h3>Legal Protection</h3>
                         <p>Whistleblowers are protected under UK law from retaliation, discrimination, or unfair treatment.</p>
                     </div>
                     <div class="protection-card">
+                        <div class="protection-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
                         <h3>Investigation Process</h3>
                         <p>All reports are thoroughly investigated by qualified regulatory professionals with appropriate expertise.</p>
                     </div>
                     <div class="protection-card">
+                        <div class="protection-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M12 2.25a9.75 9.75 0 100 19.5 9.75 9.75 0 000-19.5z" />
+                            </svg>
+                        </div>
                         <h3>Follow-up Support</h3>
                         <p>We provide ongoing support and updates throughout the investigation process.</p>
                     </div>
@@ -123,7 +346,7 @@
         </section>
 
         <!-- CONTACT SECTION -->
-        <section id="contact" class="section">
+        <section id="contact" class="whistleblower-section">
             <div class="container">
                 <h2 class="section-title">Contact Information</h2>
                 <div class="contact-content">
@@ -192,7 +415,7 @@
                     <h4>Regulatory Access</h4>
                     <ul>
                         <li><a href="../admin/index.html">Regulator Portal</a></li>
-                        <li><a href="../auth/signin.html">Sign In</a></li>
+                        <li><a href="../auth/auth.html">Sign In</a></li>
                         <li><a href="../index.html#framework">Regulatory Framework</a></li>
                         <li><a href="../index.html#services">Public Services</a></li>
                     </ul>
@@ -237,7 +460,7 @@
                                     <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
                                 </svg>
                             </a>
-                            <a href="#" class="social-icon-item luna-blog-icon" aria-label="LUNA SEN Regulator Blog" onclick="return false;">
+                            <a href="blog.html" class="social-icon-item luna-blog-icon" aria-label="LUNA SEN Regulator Blog">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                     <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1 .9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
                                 </svg>
@@ -281,7 +504,7 @@
                     </div>
                 </div>
             </div>
-            <div class="footer-bottom-section footer-section">
+            <div class=" footer-section">
                 <p class="footer-copyright">Copyright © 2024 <span class="copyright-text-gradient">LUNA SEN Regulator</span> - Learning Unlocks Neurodiverse Achievement. All rights reserved.</p>
             </div>
         </div>

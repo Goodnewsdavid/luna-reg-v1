@@ -194,71 +194,10 @@ function enhanceNavigation() {
         }
     });
     
-    // Add breadcrumb navigation for deep pages
-    if (currentPath !== '/' && currentPath !== '/index.html') {
-        addBreadcrumbs();
-    }
+   
 }
 
-function addBreadcrumbs() {
-    const breadcrumbContainer = document.createElement('nav');
-    breadcrumbContainer.setAttribute('aria-label', 'Breadcrumb');
-    breadcrumbContainer.className = 'breadcrumb-nav';
-    breadcrumbContainer.style.cssText = `
-        background: var(--bg-content-lighter-light);
-        padding: 0.75rem 1rem;
-        border-bottom: 1px solid var(--border-color-light);
-        font-size: 0.875rem;
-    `;
-    
-    const breadcrumbList = document.createElement('ol');
-    breadcrumbList.style.cssText = `
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-    `;
-    
-    // Home link
-    const homeItem = document.createElement('li');
-    const homeLink = document.createElement('a');
-    homeLink.href = '/';
-    homeLink.textContent = 'Home';
-    homeLink.style.cssText = `
-        color: var(--text-secondary-dark);
-        text-decoration: none;
-    `;
-    homeItem.appendChild(homeLink);
-    breadcrumbList.appendChild(homeItem);
-    
-    // Separator
-    const separator = document.createElement('li');
-    separator.textContent = '>';
-    separator.style.cssText = `
-        color: var(--text-secondary-dark);
-        margin: 0 0.5rem;
-    `;
-    breadcrumbList.appendChild(separator);
-    
-    // Current page
-    const currentItem = document.createElement('li');
-    currentItem.textContent = getCurrentPageTitle();
-    currentItem.style.cssText = `
-        color: var(--text-primary-dark);
-        font-weight: 500;
-    `;
-    breadcrumbList.appendChild(currentItem);
-    
-    breadcrumbContainer.appendChild(breadcrumbList);
-    
-    // Insert after header
-    const header = document.querySelector('.header-luna');
-    if (header) {
-        header.parentNode.insertBefore(breadcrumbContainer, header.nextSibling);
-    }
-}
+
 
 function getCurrentPageTitle() {
     const currentPath = window.location.pathname;
@@ -297,7 +236,7 @@ if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         NavigationManager,
         enhanceNavigation,
-        addBreadcrumbs,
+       
         getCurrentPageTitle
     };
 }

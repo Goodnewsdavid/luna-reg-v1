@@ -4,6 +4,7 @@ const cors = require('cors');
 const compression = require('compression');
 const morgan = require('morgan');
 const path = require('path');
+const helmet = require('helmet');
 require('dotenv').config();
 
 // Import security middleware
@@ -35,6 +36,7 @@ const publicRoutes = require('./routes/public');
 const lunaLearningRecordRoutes = require('./routes/luna-learning-record');
 const learnerRoutes = require('./routes/learners');
 const reportRoutes = require('./routes/reports');
+const biometricRoutes = require('./routes/biometric');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -95,6 +97,7 @@ app.use('/api/public', publicRoutes);
 app.use('/api/llr', lunaLearningRecordRoutes);
 app.use('/api/learners', learnerRoutes);
 app.use('/api/reports', reportRoutes);
+app.use('/api/biometric', biometricRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

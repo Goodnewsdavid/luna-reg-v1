@@ -51,7 +51,7 @@
                         <li><a href="../public/centre-registration.html">Registration</a></li>
                     </ul>
                 </li>
-                <li><a href="../auth/signin.html" class="btn-primary-luna">Sign Out</a></li>
+                <li><a href="../auth/auth.html" class="btn-primary-luna">Sign Out</a></li>
             </ul>
         </nav>
         <button class="md:hidden text-text-header-dark hover:text-primary focus:outline-none" id="mobile-menu-btn">
@@ -431,48 +431,47 @@
             </div>
             <div class="footer-section footer-primary-links-section">
                 <div class="footer-column footer-links">
+                    <h4>Centre Management</h4>
+                    <ul>
+                        <li><a href="#dashboard">Centre Dashboard</a></li>
+                        <li><a href="#learners">Learner Management</a></li>
+                        <li><a href="#assessments">Assessments</a></li>
+                        <li><a href="#certificates">Certificates</a></li>
+                        <li><a href="#compliance">Compliance Status</a></li>
+                        <li><a href="#policies">Centre Policies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column footer-links">
                     <h4>Regulatory Services</h4>
                     <ul>
                         <li><a href="../public/certificate-verification.html">Certificate Verification</a></li>
-                        <li><a href="../public/centre-approval.html">Centre Approval</a></li>
                         <li><a href="../public/qualification-framework.html">Qualification Framework</a></li>
-                        <li><a href="../public/centre-registration.html">Centre Registration</a></li>
-                        <li><a href="../public/inspection-log.html">Inspection Log</a></li>
+                        <li><a href="../public/centre-approval.html">Centre Approval</a></li>
+                        <li><a href="../public/inspection-log.html">Inspection Reports</a></li>
                         <li><a href="../public/ai-support-centre.html">AI Support Centre</a></li>
+                        <li><a href="../public/centre-registration.html">Centre Registration</a></li>
                     </ul>
                 </div>
                 <div class="footer-column footer-links">
-                    <h4>Platform Access</h4>
+                    <h4>Portal Access</h4>
                     <ul>
-                        <li><a href="../auth/signin.html">Sign In</a></li>
-                        <li><a href="../admin/index.html">Admin Portal</a></li>
+                        <li><a href="../index.html">Main Site</a></li>
+                        <li><a href="../public/index.html">Public Portal</a></li>
                         <li><a href="../centre/index.html" class="current-page">Centre Portal</a></li>
                         <li><a href="../awarding-body/index.html">Awarding Body Portal</a></li>
+                        <li><a href="../auth/auth.html">Sign Out</a></li>
+                        <li><span class="footer-text">Centre Access Level</span></li>
+                    </ul>
+                </div>
+                <div class="footer-column footer-links">
+                    <h4>Support & Resources</h4>
+                    <ul>
+                        <li><a href="../public/about.html">About LUNA</a></li>
                         <li><a href="../public/complaints-portal.html">Complaints Portal</a></li>
-                        <li><a href="../public/whistleblower-portal.html">Whistleblower Portal</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column footer-links">
-                    <h4>Information</h4>
-                    <ul>
-                        <li><a href="#regulatory-info">Regulatory Information</a></li>
-                        <li><a href="#services">Public Services</a></li>
-                        <li><a href="#framework">Regulatory Framework</a></li>
-                        <li><a href="../index.html">Home</a></li>
-                        <li><span class="footer-text">UK-Based Operations</span></li>
-                        <li><span class="footer-text">SEN/Neurodiverse Focus</span></li>
-                    </ul>
-                </div>
-                <div class="footer-column footer-links">
-                    <h4>Legal & Policies</h4>
-                    <ul>
+                        <li><a href="../public/whistleblower-portal.html">Report Concerns</a></li>
                         <li><a href="../public/privacy-policy.html">Privacy Policy</a></li>
                         <li><a href="../public/terms-of-service.html">Terms of Service</a></li>
-                        <li><a href="../public/accessibility-statement.html">Accessibility Statement</a></li>
-                        <li><a href="../public/cookie-policy.html">Cookie Policy</a></li>
-                        <li><a href="../public/data-subject-rights.html">Data Subject Rights</a></li>
-                        <li><a href="../public/data-breach-procedures.html">Data Breach Procedures</a></li>
-                        <li><a href="../public/data-protection-officer.html">Data Protection Officer</a></li>
+                        <li><a href="../public/accessibility-statement.html">Accessibility</a></li>
                     </ul>
                 </div>
             </div>
@@ -503,7 +502,7 @@
                                     <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
                                 </svg>
                             </a>
-                            <a href="#" class="social-icon-item luna-blog-icon" aria-label="LUNA SEN Regulator Blog" onclick="return false;">
+                            <a href="../public/blog.html" class="social-icon-item luna-blog-icon" aria-label="LUNA SEN Regulator Blog">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                     <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1 .9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
                                 </svg>

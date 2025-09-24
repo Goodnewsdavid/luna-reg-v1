@@ -9,12 +9,17 @@
     <meta name="description" content="LUNA Regulator's comprehensive qualification framework for SEN/Neurodiverse learners aged 14-16. Compliant with UK National Qualification Framework standards.">
     <meta name="keywords" content="qualification framework, SEN qualifications, neurodiverse learning, Level 2 qualifications, UK NQF compliance, LUNA Regulator">
     
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+    
 
 
     <!-- External CSS Files -->
     <link rel="stylesheet" href="../styles/main.css">
     <link rel="stylesheet" href="../styles/components.css">
     <link rel="stylesheet" href="../styles/responsive.css">
+    <link rel="stylesheet" href="../styles/David.css">
+    <link rel="stylesheet" href="css/qualification-framework.css">
     
     <!-- Google Fonts - Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -26,9 +31,7 @@
         <div class="container">
             <div class="header-content">
                 <div class="logo">
-                    <a href="../index.html">
-                        <h1 class="luna-gradient-text">LUNA SEN Regulator</h1>
-                    </a>
+                    <h1 class="luna-gradient-text">LUNA SEN Regulator</h1>
                 </div>
                 <nav class="nav">
                     <ul>
@@ -36,33 +39,145 @@
                         <li class="nav-dropdown">
                             <a href="#" class="nav-link">Qualifications</a>
                             <ul class="dropdown-menu">
-                                <li><a href="qualification-framework.html" class="current-page">SEN Qualification Framework</a></li>
-                                <li><a href="certificate-verification.html">Certificate Verification</a></li>
-                                <li><a href="centre-approval.html">Centre Approval</a></li>
+                                <li>
+                                    <a href="qualification-framework.html">
+                                        <div class="dropdown-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 5.477 5.754 5 7.5 5s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.832 5.477 19.246 5 17.5 5c-1.746 0-3.332.477-4.5 1.253" />
+                                            </svg>
+                                        </div>
+                                        <div class="dropdown-content">
+                                            <div class="dropdown-title">SEN Qualification Framework</div>
+                                            <div class="dropdown-subtitle">Comprehensive regulatory framework</div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="certificate-verification.html">
+                                        <div class="dropdown-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                        </div>
+                                        <div class="dropdown-content">
+                                            <div class="dropdown-title">Certificate Verification</div>
+                                            <div class="dropdown-subtitle">Verify certificate authenticity</div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="centre-approval.html">
+                                        <div class="dropdown-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                            </svg>
+                                        </div>
+                                        <div class="dropdown-content">
+                                            <div class="dropdown-title">Centre Approval</div>
+                                            <div class="dropdown-subtitle">Get your centre approved</div>
+                                        </div>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
                         <li class="nav-dropdown">
                             <a href="#" class="nav-link">Regulation</a>
                             <ul class="dropdown-menu">
-                                <li><a href="centre-registration.html">Centre Registration</a></li>
-                                <li><a href="inspection-log.html">Inspection Reports</a></li>
-                                <li><a href="whistleblower-portal.html">Report Concerns</a></li>
+                                <li>
+                                    <a href="centre-registration.html">
+                                        <div class="dropdown-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                            </svg>
+                                        </div>
+                                        <div class="dropdown-content">
+                                            <div class="dropdown-title">Centre Registration</div>
+                                            <div class="dropdown-subtitle">Register your centre</div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="inspection-log.html">
+                                        <div class="dropdown-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                                            </svg>
+                                        </div>
+                                        <div class="dropdown-content">
+                                            <div class="dropdown-title">Inspection Reports</div>
+                                            <div class="dropdown-subtitle">View inspection results</div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="whistleblower-portal.html">
+                                        <div class="dropdown-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                                            </svg>
+                                        </div>
+                                        <div class="dropdown-content">
+                                            <div class="dropdown-title">Report Concerns</div>
+                                            <div class="dropdown-subtitle">Whistleblower portal</div>
+                                        </div>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
                         <li class="nav-dropdown">
-                            <a href="#" class="nav-link">Public Access</a>
+                            <a href="#" class="nav-link">Support</a>
                             <ul class="dropdown-menu">
-                                <li><a href="ai-support-centre.html">AI Support Centre</a></li>
-                                <li><a href="complaints-portal.html">Complaints Portal</a></li>
-                                <li><a href="about.html">About Us</a></li>
+                                <li>
+                                    <a href="ai-support-centre.html">
+                                        <div class="dropdown-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                            </svg>
+                                        </div>
+                                        <div class="dropdown-content">
+                                            <div class="dropdown-title">Support Centre</div>
+                                            <div class="dropdown-subtitle">Get help and support</div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="complaints-portal.html">
+                                        <div class="dropdown-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                        </div>
+                                        <div class="dropdown-content">
+                                            <div class="dropdown-title">Complaints</div>
+                                            <div class="dropdown-subtitle">Submit complaints</div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="about.html">
+                                        <div class="dropdown-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                        </div>
+                                        <div class="dropdown-content">
+                                            <div class="dropdown-title">About Us</div>
+                                            <div class="dropdown-subtitle">Learn about LUNA</div>
+                                        </div>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
-                        <li><a href="../auth/signin.html" class="nav-link">Sign In</a></li>
                     </ul>
                 </nav>
-                <div class="header-actions">
-                    <a href="../auth/signin.html" class="btn btn-primary">Sign In</a>
+                <div class="nav-actions">
+                    <a href="../auth/auth.html" class="btn-login">Sign In</a>
                 </div>
+                <button class="mobile-menu-toggle" id="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </div>
     </header>
@@ -116,172 +231,209 @@
         </div>
     </div>
 
+    <!-- GRADIENT DIVIDER -->
+    <!-- <hr class="section-divider"> -->
+
+    <!-- HERO SECTION -->
+    <section class="hero-luna">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="luna-gradient-text">Qualification Framework</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Comprehensive regulatory framework for SEN/Neurodiverse qualifications, compliant with UK National Qualification Framework standards
+                </p>
+                <div class="hero-actions">
+                    <a href="#framework-overview" class="btn-primary-luna">Explore Framework</a>
+                    <a href="#downloads" class="btn-secondary-luna">Download Resources</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- MAIN CONTENT -->
-    <main class="max-w-6xl mx-auto px-6 md:px-10 lg:px-20 py-16">
-        <div class="text-center mb-16">
-            <h1 class="text-4xl md:text-5xl font-bold text-text-primary-dark mb-6">
-                Qualification Framework
-            </h1>
-            <p class="text-lg text-text-secondary-dark max-w-3xl mx-auto">
-                Comprehensive regulatory framework for SEN/Neurodiverse qualifications, compliant with UK National Qualification Framework standards
-            </p>
-        </div>
-
-        <!-- Framework Overview -->
-        <div class="service-card-luna mb-16">
-            <h2 class="text-2xl font-bold text-text-primary-dark mb-6">National Qualification Framework (NQF) Compliance</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div>
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Level 2 Qualifications</h3>
-                    <ul class="space-y-2 text-text-secondary-dark">
-                        <li>• Entry Level 2-3 (Foundation)</li>
-                        <li>• Level 2 (Intermediate)</li>
-                        <li>• Level 3 (Advanced)</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">SEN-Specific Standards</h3>
-                    <ul class="space-y-2 text-text-secondary-dark">
-                        <li>• Neurodiverse-friendly assessment</li>
-                        <li>• Flexible learning pathways</li>
-                        <li>• Individualized support frameworks</li>
-                        <li>• Accessibility requirements</li>
-                    </ul>
-                </div>
+    <main class="qualification-container">
+        <div class="container">
+            <div class="qualification-header" id="framework-overview">
+                <h2 class="section-title section-heading-gradient">Framework Overview</h2>
+                <p class="section-description">
+                    Our comprehensive qualification framework ensures compliance with UK National Qualification Framework standards for SEN/Neurodiverse learners aged 14-16.
+                </p>
             </div>
-        </div>
 
-        <!-- Qualification Types -->
-        <div class="mb-16">
-            <h2 class="text-2xl font-bold text-text-primary-dark text-center mb-8">Approved Qualification Types</h2>
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="service-card-luna">
-                    <div class="mb-4 text-4xl">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto service-icon-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 5.477 5.754 5 7.5 5s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.832 5.477 19.246 5 17.5 5c-1.746 0-3.332.477-4.5 1.253" />
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-2">Vocational Qualifications</h3>
-                    <p class="text-text-secondary-dark text-sm">Practical skills-based qualifications for employability and independent living</p>
-                </div>
-                <div class="service-card-luna">
-                    <div class="mb-4 text-4xl">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto service-icon-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-2">Functional Skills</h3>
-                    <p class="text-text-secondary-dark text-sm">Essential English, Maths, and Digital Skills for everyday life</p>
-                </div>
-                <div class="service-card-luna">
-                    <div class="mb-4 text-4xl">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto service-icon-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-2">Personal Development</h3>
-                    <p class="text-text-secondary-dark text-sm">Life skills, social skills, and emotional well-being qualifications</p>
-                </div>
+            <!-- Framework Overview -->
+            <div class="qualification-card">
+                <h2>National Qualification Framework (NQF) Compliance</h2>
+                <p>Comprehensive regulatory framework ensuring compliance with UK National Qualification Framework standards for SEN/Neurodiverse learners.</p>
             </div>
-        </div>
 
-        <!-- Assessment Framework -->
-        <div class="service-card-luna mb-16">
-            <h2 class="text-2xl font-bold text-text-primary-dark mb-6">Assessment Framework</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div>
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Assessment Methods</h3>
-                    <ul class="space-y-2 text-text-secondary-dark">
-                        <li>• Portfolio-based assessment</li>
-                        <li>• Practical demonstrations</li>
-                        <li>• Oral questioning</li>
-                        <li>• Written assignments</li>
-                        <li>• Observation of practice</li>
-                        <li>• Witness testimonies</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Accessibility Requirements</h3>
-                    <ul class="space-y-2 text-text-secondary-dark">
-                        <li>• Multiple assessment formats</li>
-                        <li>• Extended time allowances</li>
-                        <li>• Reader/scribe support</li>
-                        <li>• Assistive technology</li>
-                        <li>• Flexible assessment timing</li>
-                        <li>• Individual reasonable adjustments</li>
-                    </ul>
-                </div>
+            <!-- Level 2 Qualifications -->
+            <div class="qualification-card">
+                <h3>Level 2 Qualifications</h3>
+                <ul class="qualification-list">
+                    <li>Entry Level 2-3 (Foundation)</li>
+                    <li>Level 2 (Intermediate)</li>
+                    <li>Level 3 (Advanced)</li>
+                </ul>
             </div>
-        </div>
 
-        <!-- Quality Assurance -->
-        <div class="mb-16">
-            <h2 class="text-2xl font-bold text-text-primary-dark text-center mb-8">Quality Assurance Framework</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="service-card-luna">
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">Internal Verification</h3>
-                    <ul class="space-y-2 text-text-secondary-dark text-sm">
-                        <li>• Assessment planning verification</li>
-                        <li>• Assessment decision verification</li>
-                        <li>• Sampling strategies</li>
-                        <li>• Standardization procedures</li>
-                        <li>• Continuous improvement</li>
-                    </ul>
-                </div>
-                <div class="service-card-luna">
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-4">External Quality Assurance</h3>
-                    <ul class="space-y-2 text-text-secondary-dark text-sm">
-                        <li>• EQA visit planning</li>
-                        <li>• Risk-based monitoring</li>
-                        <li>• Performance analysis</li>
-                        <li>• Compliance verification</li>
-                        <li>• Action plan monitoring</li>
-                    </ul>
-                </div>
+            <!-- SEN-Specific Standards -->
+            <div class="qualification-card">
+                <h3>SEN-Specific Standards</h3>
+                <ul class="qualification-list">
+                    <li>Neurodiverse-friendly assessment</li>
+                    <li>Flexible learning pathways</li>
+                    <li>Individualized support frameworks</li>
+                    <li>Accessibility requirements</li>
+                </ul>
             </div>
-        </div>
 
-        <!-- Regulatory Compliance -->
-        <div class="service-card-luna mb-16">
-            <h2 class="text-2xl font-bold text-text-primary-dark mb-6">Regulatory Compliance Standards</h2>
-            <div class="grid md:grid-cols-3 gap-6">
-                <div>
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-3">Ofqual Alignment</h3>
-                    <p class="text-text-secondary-dark text-sm">Full compliance with Ofqual's General Conditions of Recognition</p>
+            <!-- Vocational Qualifications -->
+            <div class="qualification-service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 5.477 5.754 5 7.5 5s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.832 5.477 19.246 5 17.5 5c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
                 </div>
-                <div>
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-3">SEND Code of Practice</h3>
-                    <p class="text-text-secondary-dark text-sm">Adherence to Special Educational Needs and Disability regulations</p>
-                </div>
-                <div>
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-3">Equality Act 2010</h3>
-                    <p class="text-text-secondary-dark text-sm">Compliance with anti-discrimination and accessibility requirements</p>
-                </div>
+                <h3>Vocational Qualifications</h3>
+                <p>Practical skills-based qualifications for employability and independent living</p>
             </div>
-        </div>
 
-        <!-- Download Resources -->
-        <div class="text-center">
-            <h2 class="text-2xl font-bold text-text-primary-dark mb-6">Framework Documentation</h2>
-            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                <a href="#" class="service-card-luna hover:scale-105 transition-transform">
-                    <div class="flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-2">Qualification Specifications</h3>
-                    <p class="text-text-secondary-dark text-sm">Detailed specifications for all approved qualifications</p>
-                </a>
-                <a href="#" class="service-card-luna hover:scale-105 transition-transform">
-                    <div class="flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-text-primary-dark mb-2">Assessment Guidance</h3>
-                    <p class="text-text-secondary-dark text-sm">Comprehensive assessment and verification guidance</p>
-                </a>
+            <!-- Functional Skills -->
+            <div class="qualification-service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                </div>
+                <h3>Functional Skills</h3>
+                <p>Essential English, Maths, and Digital Skills for everyday life</p>
+            </div>
+
+            <!-- Personal Development -->
+            <div class="qualification-service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </div>
+                <h3>Personal Development</h3>
+                <p>Life skills, social skills, and emotional well-being qualifications</p>
+            </div>
+
+            <!-- Assessment Methods -->
+            <div class="qualification-card">
+                <h3>Assessment Methods</h3>
+                <ul class="qualification-list">
+                    <li>Portfolio-based assessment</li>
+                    <li>Practical demonstrations</li>
+                    <li>Oral questioning</li>
+                    <li>Written assignments</li>
+                    <li>Observation of practice</li>
+                    <li>Witness testimonies</li>
+                </ul>
+            </div>
+
+            <!-- Accessibility Requirements -->
+            <div class="qualification-card">
+                <h3>Accessibility Requirements</h3>
+                <ul class="qualification-list">
+                    <li>Multiple assessment formats</li>
+                    <li>Extended time allowances</li>
+                    <li>Reader/scribe support</li>
+                    <li>Assistive technology</li>
+                    <li>Flexible assessment timing</li>
+                    <li>Individual reasonable adjustments</li>
+                </ul>
+            </div>
+
+            <!-- Internal Verification -->
+            <div class="qualification-card">
+                <h3>Internal Verification</h3>
+                <ul class="qualification-list">
+                    <li>Assessment planning verification</li>
+                    <li>Assessment decision verification</li>
+                    <li>Sampling strategies</li>
+                    <li>Standardization procedures</li>
+                    <li>Continuous improvement</li>
+                </ul>
+            </div>
+
+            <!-- External Quality Assurance -->
+            <div class="qualification-card">
+                <h3>External Quality Assurance</h3>
+                <ul class="qualification-list">
+                    <li>EQA visit planning</li>
+                    <li>Risk-based monitoring</li>
+                    <li>Performance analysis</li>
+                    <li>Compliance verification</li>
+                    <li>Action plan monitoring</li>
+                </ul>
+            </div>
+
+            <!-- Ofqual Alignment -->
+            <div class="qualification-service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h3>Ofqual Alignment</h3>
+                <p>Full compliance with Ofqual's General Conditions of Recognition</p>
+            </div>
+
+            <!-- SEND Code of Practice -->
+            <div class="qualification-service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 5.477 5.754 5 7.5 5s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.832 5.477 19.246 5 17.5 5c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <h3>SEND Code of Practice</h3>
+                <p>Adherence to Special Educational Needs and Disability regulations</p>
+            </div>
+
+            <!-- Equality Act 2010 -->
+            <div class="qualification-service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                </div>
+                <h3>Equality Act 2010</h3>
+                <p>Compliance with anti-discrimination and accessibility requirements</p>
+            </div>
+
+            <!-- Downloads Section -->
+            <div class="downloads-section" id="downloads">
+                <h2 class="section-title section-heading-gradient">Download Resources</h2>
+                <p class="section-description">
+                    Access comprehensive documentation and guidance materials for our qualification framework.
+                </p>
+                <div class="download-grid">
+                    <!-- Qualification Specifications -->
+                    <a href="#" class="download-card">
+                        <div class="download-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <h3>Qualification Specifications</h3>
+                        <p>Detailed specifications for all approved qualifications</p>
+                    </a>
+
+                    <!-- Assessment Guidance -->
+                    <a href="#" class="download-card">
+                        <div class="download-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <h3>Assessment Guidance</h3>
+                        <p>Comprehensive assessment and verification guidance</p>
+                    </a>
+                </div>
             </div>
         </div>
     </main>
@@ -337,7 +489,7 @@
                     <h4>Regulatory Access</h4>
                     <ul>
                         <li><a href="../admin/index.html">Regulator Portal</a></li>
-                        <li><a href="../auth/signin.html">Sign In</a></li>
+                        <li><a href="../auth/auth.html">Sign In</a></li>
                         <li><a href="../index.html#framework">Regulatory Framework</a></li>
                         <li><a href="../index.html#services">Public Services</a></li>
                     </ul>
@@ -382,7 +534,7 @@
                                     <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
                                 </svg>
                             </a>
-                            <a href="#" class="social-icon-item luna-blog-icon" aria-label="LUNA SEN Regulator Blog" onclick="return false;">
+                            <a href="blog.html" class="social-icon-item luna-blog-icon" aria-label="LUNA SEN Regulator Blog">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                     <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1 .9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
                                 </svg>
@@ -426,7 +578,7 @@
                     </div>
                 </div>
             </div>
-            <div class="footer-bottom-section footer-section">
+            <div class="footer-section">
                 <p class="footer-copyright">Copyright © 2024 <span class="copyright-text-gradient">LUNA SEN Regulator</span> - Learning Unlocks Neurodiverse Achievement. All rights reserved.</p>
             </div>
         </div>
